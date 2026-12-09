@@ -1,0 +1,33 @@
+name: Import AgroChoice project
+
+on:
+  push:
+    branches: [import-agrochoice]
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify and publish the supplied source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=AgroChoice_lab8_project.zip
+          echo '20334863bf8519bdabb4540a4b05a402e8480a004885107e1b1ae5af7037d729  AgroChoice_lab8_project.zip' | sha256sum -c -
+          extracted=$(mktemp -d)
+          unzip -q "$archive" -d "$extracted"
+          test "$(find "$extracted/AgroChoice" -type f | wc -l)" -eq 60
+          cp -a "$extracted/AgroChoice/"{.dockerignore,.gitignore,Dockerfile,README.md,app,docker-compose.yml,docs,evidence,loadtest,requirements-dev.txt,requirements.txt,run.bat,tests,web} .
+          git add -f -- .dockerignore .gitignore Dockerfile README.md app docker-compose.yml docs evidence loadtest requirements-dev.txt requirements.txt run.bat tests web
+          test "$(git diff --cached --name-only | wc -l)" -eq 59
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Add AgroChoice source, tests, and documentation'
+          git push origin HEAD:refs/heads/main
