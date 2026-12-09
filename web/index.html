@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="kk" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroChoice — өнімділік болжамы</title>
+<!-- Қаріптер міндетті емес қосылады: интернетсіз жүйелік қаріптер жұмыс істейді -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ECEFE8; --surface:#F7F9F4; --surface-2:#E2E7DD; --ink:#15231D; --ink-2:#4B5B53; --ink-3:#7A887F;
+  --line:#CBD3C6; --brand:#1F4D3F; --brand-2:#2E7A5E; --on-brand:#fff;
+  --gold:#8F6710; --gold-fill:#D9A93A; --sky:#3F7CAC; --bad:#B0402F; --ok:#2B7A50; --warn-bg:#F3E6C4;
+  --c-soil:#8B6B3E; --c-water:#3F7CAC; --c-window:#7F9433; --c-econ:#D9A93A; --c-res:#B5523F;
+  --soft:var(--surface-2); --mut:var(--ink-3); --green:var(--ok); --amber:var(--gold-fill); --red:var(--bad); --acc:var(--brand-2);
+  --shadow:0 1px 0 rgba(21,35,29,.04), 0 8px 24px -12px rgba(21,35,29,.18);
+  --serif:'PT Serif',Georgia,'Times New Roman',serif; --sans:'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#0D1612; --surface:#15221C; --surface-2:#1D2D26; --ink:#E7EEE8; --ink-2:#A2B3A9; --ink-3:#71847A;
+  --line:#2A3C34; --brand:#7ECBA5; --brand-2:#2E7A5E; --on-brand:#fff;
+  --gold:#E2B54B; --gold-fill:#D9A93A; --sky:#6FA8D4; --bad:#E27B67; --ok:#6FCB95; --warn-bg:#3A3217;
+  --shadow:0 1px 0 rgba(0,0,0,.3), 0 10px 28px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px;border-radius:6px}
+.hidden{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+.serif{font-family:var(--serif)}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- Кіру ---------- */
+#login{position:fixed;inset:0;display:grid;grid-template-columns:minmax(380px,520px) 1fr;background:var(--bg);z-index:50}
+.login-form{padding:56px 56px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:-.01em}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:var(--brand);display:grid;place-items:center;color:var(--on-brand)}
+:root[data-theme="dark"] .logo-mark{background:var(--brand-2)}
+.login-form h1{font-family:var(--serif);font-size:34px;line-height:1.15;font-weight:700;letter-spacing:-.015em}
+.login-form p.lead{color:var(--ink-2);max-width:40ch}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12.5px;color:var(--ink-2);font-weight:500}
+.input{height:44px;padding:0 14px;border:1px solid var(--line);background:var(--surface);border-radius:10px;width:100%}
+.input:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--brand-2) 22%,transparent)}
+select.input{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink-2) 50%),linear-gradient(135deg,var(--ink-2) 50%,transparent 50%);background-position:calc(100% - 18px) 19px,calc(100% - 13px) 19px;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+.btn{height:44px;padding:0 20px;border-radius:10px;border:1px solid transparent;background:var(--brand);color:var(--on-brand);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:filter .15s,transform .05s}
+:root[data-theme="dark"] .btn{background:var(--brand-2)}
+:root[data-theme="dark"] .btn.ghost{background:transparent}
+:root[data-theme="dark"] .btn.gold{background:var(--gold-fill)}
+.btn:hover{filter:brightness(1.08)} .btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{background:var(--surface-2);filter:none}
+.btn.gold{background:var(--gold-fill);color:#2A1E00}
+.btn.sm{height:34px;padding:0 14px;font-size:13px;border-radius:8px}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.link{background:none;border:0;color:var(--brand-2);font-weight:600;padding:0;text-decoration:underline;text-underline-offset:3px}
+:root[data-theme="dark"] .link{color:var(--brand)}
+.hint{font-size:12.5px;color:var(--ink-3)}
+.err{color:var(--bad);font-size:13px;min-height:18px}
+
+.login-art{position:relative;overflow:hidden;background:#173A30;color:#E8F0E4}
+.login-art svg.rows{position:absolute;inset:0;width:100%;height:100%}
+.art-card{position:absolute;left:8%;right:8%;bottom:9%;max-width:560px}
+.art-card .big{font-family:var(--serif);font-size:56px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.art-card .big small{font-size:20px;font-weight:400;opacity:.8;margin-left:6px}
+.art-card p{margin-top:12px;opacity:.85;max-width:44ch}
+.art-card .rangebar{margin-top:18px;height:10px;border-radius:5px;background:rgba(255,255,255,.14);position:relative}
+.art-card .rangebar i{position:absolute;top:0;bottom:0;left:22%;right:18%;border-radius:5px;background:#D9A93A}
+.art-card .rangebar b{position:absolute;top:-5px;bottom:-5px;left:50%;width:3px;background:#fff;border-radius:2px}
+.art-card .axis{display:flex;justify-content:space-between;font-size:12px;opacity:.7;margin-top:6px}
+
+/* ---------- Негізгі құрылым ---------- */
+#app{position:fixed;inset:0;display:grid;grid-template-columns:236px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.rail{background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:20px 12px;gap:4px;overflow-y:auto}
+.rail .logo{padding:2px 10px 18px}
+.nav-group{font-size:12px;color:var(--ink-3);padding:14px 12px 6px;font-weight:500}
+.nav{display:flex;align-items:center;gap:11px;width:100%;padding:9px 12px;border-radius:9px;border:0;background:none;color:var(--ink-2);font-weight:500;text-align:left}
+.nav:hover{background:var(--surface-2);color:var(--ink)}
+.nav.active{background:var(--brand);color:var(--on-brand)}
+:root[data-theme="dark"] .nav.active{background:var(--brand-2)}
+.nav .chip{margin-left:auto}
+.rail-foot{margin-top:auto;padding:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.who{display:flex;gap:10px;align-items:center}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-weight:700;font-family:var(--serif)}
+.who b{display:block;font-size:13px;line-height:1.2} .who span{font-size:12px;color:var(--ink-3)}
+
+.stage{display:flex;flex-direction:column;min-width:0;min-height:0;height:100%}
+.topbar{display:flex;align-items:center;gap:16px;padding:12px 32px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.topbar .date{color:var(--ink-2);font-size:13px}
+.topbar .sp{flex:1}
+.quota{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--ink-2);cursor:pointer;background:none;border:0;padding:4px 8px;border-radius:8px}
+.quota:hover{background:var(--surface-2)}
+.meter{width:72px;height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--brand-2);border-radius:3px}
+.meter.hot i{background:var(--bad)}
+.iconbtn{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center}
+.iconbtn:hover{background:var(--surface-2)}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
+.chip.pro{background:var(--warn-bg);color:var(--gold)}
+.chip.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.chip.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.nav.active .chip{background:rgba(255,255,255,.2);color:#fff}
+
+main{flex:1;min-height:0;overflow-y:auto;padding:28px 32px 64px}
+.wrap{max-width:1360px;margin:0 auto}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:22px;flex-wrap:wrap}
+.ph h1{font-family:var(--serif);font-size:30px;font-weight:700;letter-spacing:-.015em;line-height:1.15}
+.ph p{color:var(--ink-2);margin-top:4px;max-width:70ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+.panel h3{font-family:var(--serif);font-size:18px;font-weight:700;margin-bottom:14px}
+.panel h3 .sub{font-family:var(--sans);font-weight:400;font-size:13px;color:var(--ink-3);margin-left:8px}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:repeat(3,1fr)} .g-side{grid-template-columns:340px 1fr}
+.g-side>.panel:first-child{align-self:start}
+.g-72{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.stack{display:flex;flex-direction:column;gap:20px}
+
+/* KPI-таспасы */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-bottom:20px}
+.strip>div{padding:20px 24px;border-right:1px solid var(--line)} .strip>div:last-child{border-right:0}
+.strip .v{font-family:var(--serif);font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.strip .v small{font-family:var(--sans);font-size:14px;font-weight:500;color:var(--ink-3);margin-left:4px}
+.strip .l{color:var(--ink-2);font-size:13px;margin-top:4px}
+
+/* Кестелер */
+table{width:100%;border-collapse:collapse}
+th{font-weight:500;color:var(--ink-3);text-align:left;font-size:12.5px;padding:10px 14px;border-bottom:1px solid var(--line)}
+td{padding:12px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:color-mix(in srgb,var(--surface-2) 55%,transparent)}
+td.r,th.r{text-align:right}
+.bar{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--sky)}
+
+/* Болжам */
+.range-hero{display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-bottom:6px}
+.range-hero .main{font-family:var(--serif);font-size:64px;font-weight:700;letter-spacing:-.03em;line-height:.95}
+.range-hero .main small{font-size:20px;font-weight:400;color:var(--ink-3);margin-left:6px;letter-spacing:0}
+.range-hero .side{padding-bottom:6px;color:var(--ink-2)}
+.range-hero .side b{color:var(--ink);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);margin-top:18px}
+.tiles>div{padding:14px 16px 0 0}
+.tiles .t{font-size:12.5px;color:var(--ink-3)} .tiles .n{font-family:var(--serif);font-size:20px;font-weight:700;margin-top:2px}
+.slider{margin-bottom:16px}
+.slider .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.slider .row span:first-child{font-size:13px;color:var(--ink-2);font-weight:500}
+.slider .row output{font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--brand-2);border:3px solid var(--surface);box-shadow:0 0 0 1px var(--brand-2);margin-top:-7px;cursor:pointer}
+.divider{height:1px;background:var(--line);margin:18px 0}
+.note{background:var(--surface-2);border-radius:10px;padding:12px 14px;color:var(--ink-2);font-size:13px}
+.note.warn{background:var(--warn-bg);color:var(--ink)}
+ul.explain{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
+ul.explain li{padding-left:16px;position:relative;color:var(--ink-2);max-width:78ch}
+ul.explain li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--gold-fill)}
+.empty{display:grid;place-items:center;text-align:center;min-height:340px;color:var(--ink-3);gap:8px;padding:30px}
+.empty .big{font-family:var(--serif);font-size:20px;color:var(--ink-2)}
+
+/* Дақыл таңдау */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.tog{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.tog[aria-pressed="true"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+:root[data-theme="dark"] .tog[aria-pressed="true"]{background:var(--brand-2);border-color:var(--brand-2)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:7px 16px;font-weight:600;color:var(--ink-2);display:flex;gap:6px;align-items:center}
+.seg button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand)}
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{background:var(--brand-2)}
+.rank{display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.rank:last-child{border-bottom:0}
+.rank .pos{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--ink-3);text-align:center}
+.rank.first .pos{color:var(--gold)}
+.rank .score{font-family:var(--serif);font-size:26px;font-weight:700}
+.stackbar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--surface-2);margin-top:8px}
+.stackbar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+/* Тарифтер */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow);position:relative}
+.plan.feat{border:2px solid var(--brand-2)}
+.plan.current{outline:2px solid var(--gold-fill);outline-offset:3px}
+.plan h3{font-family:var(--serif);font-size:22px;margin:0}
+.price{font-family:var(--serif);font-size:38px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.price small{font-family:var(--sans);font-size:14px;color:var(--ink-3);font-weight:400;margin-left:4px}
+.plan ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:9px;flex:1}
+.plan li{display:flex;gap:9px;color:var(--ink-2)} .plan li svg{color:var(--ok);margin-top:2px}
+.plan .badge{position:absolute;top:-11px;left:22px}
+
+/* Карта */
+.mapbox{align-self:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.mapbox svg{display:block;width:100%;height:auto}
+.sensor-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.sensor-row:last-child{border-bottom:0}
+.sensor-row b{font-family:var(--serif);font-size:17px}
+
+/* Модальді терезелер/хабарламалар */
+#modal{position:fixed;inset:0;background:rgba(10,20,15,.55);display:grid;place-items:center;z-index:80;padding:20px}
+.dialog{background:var(--surface);border-radius:16px;border:1px solid var(--line);padding:28px;width:min(520px,100%);max-height:90vh;overflow:auto;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.dialog.wide{width:min(720px,100%)}
+.dialog h2{font-family:var(--serif);font-size:24px;line-height:1.2;margin-bottom:8px}
+.dialog .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:22px;flex-wrap:wrap}
+#toasts{position:fixed;right:24px;bottom:24px;display:flex;flex-direction:column;gap:10px;z-index:90}
+.toast{background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);max-width:360px;animation:tin .25s ease-out}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.spin{width:20px;height:20px;border-radius:50%;border:2.5px solid color-mix(in srgb,currentColor 25%,transparent);border-top-color:currentColor;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.skeleton{height:200px;border-radius:12px;background:linear-gradient(90deg,var(--surface-2),var(--surface),var(--surface-2));background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+svg text{font-family:var(--sans)}
+.chart-note{font-size:12.5px;color:var(--ink-3);margin-top:6px}
+
+.steps{display:flex;gap:6px;margin:2px 0 16px}
+.steps i{flex:1;height:4px;border-radius:2px;background:var(--surface-2)}
+.steps i.on{background:var(--brand-2)}
+.rain-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.rain-grid .input{height:36px;padding:0 6px;font-size:12.5px;text-align:center}
+.note b{color:var(--ink)}
+.score-bar{position:relative;min-width:130px;height:18px;background:var(--soft);border-radius:9px}
+.score-bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:9px}
+.score-bar .fill.good{background:var(--green)}
+.score-bar .fill.warn{background:var(--amber)}
+.score-bar .fill.bad{background:var(--red)}
+.score-bar b{position:absolute;right:8px;top:1px;font-size:11px;color:var(--ink)}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.who{width:100%;background:none;border:0;text-align:left;cursor:pointer}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.toolbar .input{width:auto;min-width:220px;height:38px}
+.form2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.subnav{grid-template-columns:repeat(5,1fr)!important}
+@media(max-width:1100px){.subnav{grid-template-columns:repeat(3,1fr)!important}}
+.opt-group{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.opt{padding:7px 12px;border:1.5px solid var(--line);border-radius:9px;font-size:12.5px;cursor:pointer;color:var(--mut);transition:.15s}
+.opt:hover{border-color:var(--acc)}
+.opt.on{border-color:var(--acc);background:rgba(47,107,255,.08);color:var(--ink);font-weight:600}
+.dim{color:var(--mut);font-size:12px}
+.b-red{background:#FDE8E8;color:var(--red)}
+.b-green{background:#E7F6EC;color:var(--green)}
+@media (max-width:1100px){
+  .g-side,.g-72,.g2{grid-template-columns:1fr}.plans{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr}.strip>div:nth-child(2){border-right:0}
+  .strip>div{border-bottom:1px solid var(--line)}
+  .tiles{grid-template-columns:1fr 1fr}
+}
+@media (max-width:820px){
+  #login{grid-template-columns:1fr}.login-art{display:none}.login-form{padding:32px 20px}
+  #app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .rail{flex-direction:row;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}
+  .rail .logo,.nav-group,.rail-foot{display:none}.nav{white-space:nowrap;width:auto}
+  main{padding:20px 16px 48px}.topbar{padding:10px 16px}.range-hero .main{font-size:48px}
+}
+</style>
+</head>
+<body>
+
+<!-- ======================= КІРУ ======================= -->
+<div id="login">
+  <div class="login-form">
+    <div class="logo"><span class="logo-mark" id="logo-mark"></span>AgroChoice</div>
+    <div>
+      <h1 id="login-title">Осы маусымда алқап қанша өнім береді?</h1>
+      <p class="lead" style="margin-top:10px">Өнімділік болжамы бір сан емес, шынайы ауқыммен беріледі. Қазақстан шаруашылықтарына арналған.</p>
+    </div>
+    <form id="login-form" class="stack" style="gap:14px" autocomplete="on">
+      <div class="field hidden" id="reg-name-wrap"><label for="l-name">Аты-жөні</label><input class="input" id="l-name" autocomplete="name"></div>
+      <div class="field"><label for="l-email">Электрондық пошта</label><input class="input" id="l-email" type="email" value="admin@agro.kz" autocomplete="username"></div>
+      <div class="field"><label for="l-pass">Құпиясөз <span class="hint hidden" id="pass-rule">— кемінде 8 таңба, әріп және сан</span></label><input class="input" id="l-pass" type="password" value="admin123" autocomplete="current-password"></div>
+      <div class="field hidden" id="reg-pass2-wrap"><label for="l-pass2">Құпиясөзді қайталаңыз</label><input class="input" id="l-pass2" type="password" autocomplete="new-password"></div>
+      <div class="err" id="l-err" role="alert"></div>
+      <button class="btn" id="l-btn" type="submit">Кіру</button>
+      <div class="hint"><span id="l-toggle-text">Аккаунтыңыз жоқ па?</span> <button type="button" class="link" id="l-toggle">Тіркелу</button></div>
+      <div class="hint">Демо-қолжетімділік: admin@agro.kz / admin123</div>
+    </form>
+  </div>
+  <div class="login-art" aria-hidden="true">
+    <svg class="rows" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice" id="art-rows"></svg>
+    <div class="art-card">
+      <div class="big num">2,6<small>т/га</small></div>
+      <p>Жұмсақ бидай, Солтүстік алқап. 80% ықтималдықпен өнімділік осы ауқымда болады.</p>
+      <div class="rangebar"><i></i><b></b></div>
+      <div class="axis num"><span>2,2</span><span>медиана 2,6</span><span>3,0</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= ҚОСЫМША ======================= -->
+<div id="app" class="hidden">
+  <aside class="rail">
+    <div class="logo"><span class="logo-mark" id="logo-mark2"></span>AgroChoice</div>
+    <div id="nav"></div>
+    <div class="rail-foot">
+      <button class="who" id="profile" title="Профильді өзгерту"><span class="avatar" id="u-av">А</span><span><b id="u-name">—</b><span id="u-mail">—</span></span></button>
+      <button class="btn ghost sm" id="logout"><span data-i="logout"></span>Шығу</button>
+    </div>
+  </aside>
+  <div class="stage">
+    <header class="topbar">
+      <div class="date" id="today"></div>
+      <div class="sp"></div>
+      <button class="quota" id="quota" title="Тариф және лимиттер"></button>
+      <button class="iconbtn" id="theme" aria-label="Тақырыпты ауыстыру"></button>
+    </header>
+    <main id="main"><div class="wrap" id="page"></div></main>
+  </div>
+</div>
+<div id="modal" class="hidden" role="dialog" aria-modal="true"></div>
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   1. КӨМЕКШІ ФУНКЦИЯЛАР
+   ===================================================================== */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const ICONS = {
+  home:'M3 3h7v9H3z M14 3h7v5h-7z M14 12h7v9h-7z M3 16h7v5H3z',
+  trend:'M22 7l-8.5 8.5-5-5L2 17 M16 7h6v6',
+  map:'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15',
+  grid:'M3 3h7v7H3z M14 3h7v7h-7z M14 14h7v7h-7z M3 14h7v7H3z',
+  leaf:'M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z M2 21c0-3 1.9-5.5 6-7',
+  scale:'M12 3v18 M5 21h14 M5 7l-3 8a4 4 0 0 0 6 0z M19 7l-3 8a4 4 0 0 0 6 0z M5 7h14',
+  dice:'M22 12h-4l-3 9L9 3l-3 9H2',
+  card:'M2 5h20v14H2z M2 10h20',
+  pie:'M21.2 15.9A10 10 0 1 1 8 2.8 M22 12A10 10 0 0 0 12 2v10z',
+  lock:'M5 11h14v10H5z M8 11V7a4 4 0 0 1 8 0v4',
+  check:'M20 6L9 17l-5-5', x:'M18 6L6 18 M6 6l12 12',
+  moon:'M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z',
+  sun:'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z M12 1v2 M12 21v2 M4.2 4.2l1.4 1.4 M18.4 18.4l1.4 1.4 M1 12h2 M21 12h2 M4.2 19.8l1.4-1.4 M18.4 5.6l1.4-1.4',
+  logout:'M9 21H5V3h4 M16 17l5-5-5-5 M21 12H9',
+  download:'M21 15v4H3v-4 M7 10l5 5 5-5 M12 15V3',
+  sliders:'M4 21v-7 M4 10V3 M12 21v-9 M12 8V3 M20 21v-5 M20 12V3 M1 14h6 M9 8h6 M17 16h6',
+  truck:'M1 3h15v13H1z M16 8h4l3 3v5h-7z M5.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z M18.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  drop:'M12 2.7l5.7 5.6a8 8 0 1 1-11.4 0z',
+  bolt:'M13 2L3 14h9l-1 8 10-12h-9z',
+  info:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M12 16v-4 M12 8h.01',
+  arrow:'M5 12h14 M12 5l7 7-7 7',
+  file:'M14 2H6v20h12V8z M14 2v6h6 M8 13h8 M8 17h8',
+  play:'M5 3l14 9-14 9z',
+  therm:'M14 14.8V3a2 2 0 0 0-4 0v11.8a4 4 0 1 0 4 0z',
+  sprout:'M12 22V11 M12 11C12 6.5 8.500 5 4 5c0 4 2.500 6 8 6z M12 14c0-3.500 3-5.500 8-5.500 0 3.500-2.500 5.500-8 5.500z',
+  coins:'M12 8a6 3 0 1 0 0-.1 M6 8v5c0 1.700 2.700 3 6 3s6-1.300 6-3V8 M6 13v5c0 1.700 2.700 3 6 3s6-1.300 6-3v-5'
+};
+const icon = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]||''}"/></svg>`;
+const esc = s => String(s??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nf = (n,d=0) => new Intl.NumberFormat('ru-RU',{maximumFractionDigits:d,minimumFractionDigits:d}).format(n);
+const money = n => nf(Math.round(n))+' ₸';
+const moneyShort = n => { const a=Math.abs(n); return (n<0?'−':'')+(a>=1e9? nf(a/1e9,2)+' млрд ₸' : a>=1e6? nf(a/1e6,1)+' млн ₸' : nf(a/1e3,0)+' мың ₸'); };
+const debounce = (f,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(...a),ms)}};
+const CRIT_COLORS = {soil:'var(--c-soil)',water:'var(--c-water)',window:'var(--c-window)',econ:'var(--c-econ)',res:'var(--c-res)'};
+const CRIT_TITLES = {soil:'Топырақ',water:'Су',window:'Маусым',econ:'Экономика',res:'Шығындар'};
+const CRIT_FULL = {soil:'Топыраққа сәйкестік',water:'Су ресурстарына сәйкестік',window:'Вегетациялық кезеңге сәйкестік',econ:'Экономикалық тиімділік',res:'Ресурстық жүктеме және шығындар'};
+
+function toast(msg){ const t=document.createElement('div'); t.className='toast'; t.textContent=msg; $('#toasts').append(t); setTimeout(()=>t.remove(),4200); }
+function openModal(html, wide=false){ const m=$('#modal'); m.innerHTML=`<div class="dialog ${wide?'wide':''}">${html}</div>`; m.classList.remove('hidden'); $$('[data-i]',m).forEach(e=>e.innerHTML=icon(e.dataset.i)); const f=$('button,input,select',m); f&&f.focus(); }
+function closeModal(){ $('#modal').classList.add('hidden'); $('#modal').innerHTML=''; }
+$('#modal').addEventListener('click',e=>{ if(e.target.id==='modal') closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+const hydrateIcons = (r=document)=> $$('[data-i]',r).forEach(e=>e.innerHTML=icon(e.dataset.i));
+const MARK = `<svg class="i" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="${ICONS.sprout}"/></svg>`;
+
+/* =====================================================================
+   2. REST API КЛИЕНТІ (FastAPI)
+   ===================================================================== */
+let token=null; try{ token=sessionStorage.getItem('agro-token'); }catch(e){}
+function setToken(t){ token=t; try{ t?sessionStorage.setItem('agro-token',t):sessionStorage.removeItem('agro-token'); }catch(e){} }
+async function http(method,url,body){
+  try{
+    const res=await fetch(url,{method,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body===undefined?undefined:JSON.stringify(body)});
+    if(res.status===204) return {ok:true};
+    const data=await res.json();
+    if(!res.ok){ const d=data.detail; return {ok:false,status:res.status,error:typeof d==='string'?d:'Енгізілген деректерді тексеріңіз: '+d.map(x=>x.loc.at(-1)).join(', ')}; }
+    return data;
+  }catch(e){ return {ok:false,error:'Сервермен байланыс жоқ. Серверді іске қосыңыз.'}; }
+}
+const obj=v=>typeof v==='string'?JSON.parse(v||'{}'):(v||{});
+async function auth(url,body){ const r=await http('POST',url,body); if(r.ok&&r.token) setToken(r.token); return r; }
+const API={
+  login:(email,password)=>auth('/api/auth/login',{email,password}),
+  register:(name,email,password)=>auth('/api/auth/register',{name,email,password}),
+  logout:async()=>{ const r=await http('POST','/api/auth/logout'); setToken(null); return r; },
+  update_profile:(name,email)=>http('PATCH','/api/auth/profile',{name,email}),
+  change_password:(old_password,new_password)=>auth('/api/auth/password',{old_password,new_password}),
+  bootstrap:()=>http('GET','/api/bootstrap'),
+  get_fields:()=>http('GET','/api/fields'),
+  create_field:d=>http('POST','/api/fields',d),
+  update_field:(id,d)=>http('PATCH','/api/fields/'+id,d),
+  delete_field:id=>http('DELETE','/api/fields/'+id),
+  get_crops:()=>http('GET','/api/crops'),
+  get_sensors:()=>http('GET','/api/sensors'),
+  get_logistics:()=>http('GET','/api/logistics'),
+  get_dashboard:()=>http('GET','/api/dashboard'),
+  forecast:(field_id,crop_id,p)=>http('POST','/api/forecast',{...obj(p),field_id,crop_id}),
+  forecast_whatif:(field_id,crop_id,p)=>http('POST','/api/forecast/whatif',{...obj(p),field_id,crop_id}),
+  forecast_compare:(field_id,p)=>http('POST','/api/forecast/compare',{...obj(p),field_id}),
+  analyze:(field_id,cfg)=>http('POST','/api/analyze',{...obj(cfg),field_id}),
+  calculate_ahp:m=>http('POST','/api/ahp',{matrix:obj(m)}),
+  run_monte_carlo:p=>http('POST','/api/montecarlo',obj(p)),
+  subscribe:(plan,billing)=>http('POST','/api/subscription',{plan,billing}),
+  start_trial:()=>http('POST','/api/subscription/trial'),
+  cancel_subscription:()=>http('DELETE','/api/subscription'),
+  buy_report:title=>http('POST','/api/reports',{title}),
+  save_report:async(t,html)=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([html],{type:'text/html'})); a.download=t.replace(/[^\wа-яәғқңөұүһіё\-]+/gi,'_')+'.html'; a.click(); return {ok:true,path:a.download}; },
+  soil_assess:a=>http('POST','/api/soil-tests',obj(a)),
+  get_soil_tests:()=>http('GET','/api/soil-tests'),
+  irrigation_plan:p=>http('POST','/api/irrigation',obj(p)),
+  weather_forecast:async()=>({ok:false}),
+  rotation_advice:id=>http('GET',`/api/fields/${id}/rotation`),
+  set_prev_crop:(id,prev_crop_id)=>http('PATCH','/api/fields/'+id,{prev_crop_id}),
+  import_history:rows=>http('POST','/api/history/import',{rows:obj(rows)}),
+  get_billing:()=>http('GET','/api/billing')
+};
+const call=(name,...args)=>API[name](...args);
+
+/* =====================================================================
+   3. ЖАЙ-КҮЙ ЖӘНЕ НАВИГАЦИЯ
+   ===================================================================== */
+const S = { user:null, sub:null, plans:null, model:null, fields:[], crops:[], page:'dashboard', fc:null, fcRes:null, sel:{}, mc:{}, soil:{}, irr:{}, rot:{}, live:false, timer:null };
+const NAV = [
+  ['Шолу',[['dashboard','Шолу','home'],['forecast','Өнім болжамы','trend']]],
+  ['Шаруашылық',[['map','Карта және датчиктер','map'],['fields','Алқаптар','grid'],['crops','Дақылдар','leaf']]],
+  ['Шешімдер',[['select','Дақыл таңдау','scale'],['soil','Құралсыз топырақ талдауы','sprout'],['irrigation','Суару','drop'],['rotation','Егіс айналымы','arrow'],['risk','Тәуекелдер','dice']]],
+  ['Бизнес',[['plans','Тарифтер','card'],['econ','Жоба экономикасы','pie']]]
+];
+const PRO_TAG = {risk:'pro',irrigation:'pro'};
+function renderNav(){
+  $('#nav').innerHTML = NAV.map(([g,items])=>`<div class="nav-group">${g}</div>`+items.map(([id,t,ic])=>`<button class="nav ${S.page===id?'active':''}" data-page="${id}">${icon(ic)}${t}${PRO_TAG[id]&&S.sub.plan==='free'?'<span class="chip pro">Pro</span>':''}</button>`).join('')).join('');
+  $$('.nav').forEach(b=>b.onclick=()=>go(b.dataset.page));
+}
+function renderTopbar(){
+  const s=S.sub, lim=s.forecast_limit, used=s.forecast_used;
+  const pct = lim? Math.min(100,used/lim*100):0;
+  $('#quota').innerHTML = `<span class="chip ${s.plan==='free'?'':'pro'}">${esc(s.plan_name)}${s.status==='trial'?' · сынақ':''}</span>`+
+    (lim? `<span class="num">Болжамдар ${used} / ${lim}</span><span class="meter ${pct>=80?'hot':''}"><i style="width:${pct}%"></i></span>` : `<span>Лимитсіз болжамдар</span>`);
+  $('#quota').onclick=()=>go('plans');
+}
+async function go(page){
+  S.page=page; renderNav(); clearInterval(S.timer); S.timer=null;
+  const el=$('#page'); el.innerHTML='<div class="skeleton"></div>';
+  $('#main').scrollTop=0;
+  const fn={dashboard:pgDashboard,forecast:pgForecast,map:pgMap,fields:pgFields,crops:pgCrops,select:pgSelect,soil:pgSoil,irrigation:pgIrrigation,rotation:pgRotation,risk:pgRisk,plans:pgPlans,econ:pgEcon}[page];
+  await fn(el); hydrateIcons(el);
+}
+async function refreshSub(sub){ if(sub) S.sub=sub; else { const b=await call('bootstrap'); S.sub=b.subscription; } renderTopbar(); renderNav(); }
+
+/* Егер функция тарифте қолжетімсіз болса — қате емес, ұсыныс көрсетеміз */
+function locked(r){
+  if(!r || !r.locked) return false;
+  const need=S.plans[r.required]; const trial=!S.sub.trial_used && r.required==='pro';
+  openModal(`<span class="chip pro" style="margin-bottom:10px">${icon('lock')} ${esc(need.name)} тарифі</span>
+    <h2>${esc(r.feature==='forecast_quota'?'Болжам лимиті таусылды':r.title||'Сіздің тарифіңізде қолжетімсіз')}</h2>
+    <p style="color:var(--ink-2)">${esc(r.message)}.</p>
+    <div class="note" style="margin-top:16px"><b>${esc(need.name)}</b> — ${nf(need.price_month)} ₸ айына. Құрамына кіреді:<ul class="explain" style="margin-top:8px">${need.bullets.slice(0,4).map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>
+    <div class="actions"><button class="btn ghost" onclick="closeModal()">Кейінірек</button>
+    <button class="btn ghost" onclick="closeModal();go('plans')">Тарифтерді салыстыру</button>
+    ${trial?`<button class="btn gold" id="m-trial">Сынап көру ${14} күн тегін</button>`:''}</div>`);
+  const t=$('#m-trial'); if(t) t.onclick=startTrial;
+  return true;
+}
+async function startTrial(){
+  const r=await call('start_trial'); closeModal();
+  if(!r.ok) return toast(r.error);
+  await refreshSub(r.subscription); toast('Pro 14 күнге қосылды'); go(S.page);
+}
+
+/* =====================================================================
+   4. ГРАФИКТЕР (SVG, сыртқы кітапханасыз)
+   ===================================================================== */
+const svgOpen=(w,h)=>`<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" style="display:block;overflow:visible">`;
+function scaleLin(d0,d1,r0,r1){ return v=>r0+(v-d0)/((d1-d0)||1)*(r1-r0); }
+function ticks(a,b,n=5){ const step=(b-a)/n, out=[]; for(let i=0;i<=n;i++) out.push(a+step*i); return out; }
+
+function chartDist(r){
+  const W=700,H=230,pl=10,pr=10,pt=34,pb=30;
+  const e=r.dist.edges, base=r.crop.base_yield;
+  const lo=Math.min(e[0],r.yield.p10), hi=Math.max(e[e.length-1],r.yield.p90);
+  let d0=lo, d1=hi; const showBase = base<hi*1.8 && base>lo*0.4; if(showBase){ d0=Math.min(d0,base); d1=Math.max(d1,base); }
+  const pad=(d1-d0)*.06; d0-=pad; d1+=pad;
+  const x=scaleLin(d0,d1,pl,W-pr); const maxc=Math.max(...r.dist.counts); const y=v=>H-pb-v/maxc*(H-pb-pt);
+  let s=svgOpen(W,H)+`<title>Өнімділік болжамының таралуы</title>`;
+  ticks(d0,d1,6).forEach(t=>{ s+=`<line x1="${x(t)}" x2="${x(t)}" y1="${pt}" y2="${H-pb}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${x(t)}" y="${H-8}" text-anchor="middle" font-size="11.5" fill="var(--ink-3)" class="num">${nf(t,1)}</text>`; });
+  s+=`<rect x="${x(r.yield.p10)}" y="${pt-6}" width="${x(r.yield.p90)-x(r.yield.p10)}" height="${H-pb-pt+6}" fill="var(--gold-fill)" opacity=".16"/>`;
+  r.dist.counts.forEach((c,i)=>{ const x0=x(e[i]), x1=x(e[i+1]); const inb=(e[i]+e[i+1])/2>=r.yield.p10&&(e[i]+e[i+1])/2<=r.yield.p90;
+    s+=`<rect x="${x0+1}" y="${y(c)}" width="${Math.max(1,x1-x0-2)}" height="${H-pb-y(c)}" rx="2" fill="${inb?'var(--brand-2)':'var(--ink-3)'}" opacity="${inb?.9:.35}"/>`; });
+  s+=`<line x1="${x(r.yield.p50)}" x2="${x(r.yield.p50)}" y1="${pt-10}" y2="${H-pb}" stroke="var(--gold)" stroke-width="2.5"/>`+
+     `<text x="${x(r.yield.p50)}" y="${pt-16}" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--gold)" class="num">медиана ${nf(r.yield.p50,2)}</text>`;
+  if(showBase) s+=`<line x1="${x(base)}" x2="${x(base)}" y1="${pt}" y2="${H-pb}" stroke="var(--ink-2)" stroke-dasharray="5 4"/><text x="${x(base)}" y="${pt-6}" text-anchor="${x(base)>W-90?'end':'middle'}" font-size="11.5" fill="var(--ink-2)">анықтамалық ${nf(base,1)}</text>`;
+  s+=`<line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="var(--line)"/></svg>`;
+  return s;
+}
+function chartHistory(r){
+  const W=480,H=250,pl=36,pr=12,pt=14,pb=28;
+  const hs=r.history, fy=r.forecast_year;
+  const vals=hs.flatMap(h=>[h.lo,h.hi]).concat([r.yield.p10,r.yield.p90]); let y0=Math.min(...vals)*.9, y1=Math.max(...vals)*1.06;
+  const x=scaleLin(hs[0].year-.6,fy+.6,pl,W-pr), y=scaleLin(y0,y1,H-pb,pt);
+  let s=svgOpen(W,H)+'<title>Дақыл өнімділігінің тарихы және ағымдағы маусымға болжам</title>';
+  ticks(y0,y1,4).forEach(t=>{ s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${pl-8}" y="${y(t)+4}" text-anchor="end" font-size="11.5" fill="var(--ink-3)" class="num">${nf(t,1)}</text>`; });
+  hs.forEach(h=>{ s+=`<line x1="${x(h.year)}" x2="${x(h.year)}" y1="${y(h.lo)}" y2="${y(h.hi)}" stroke="var(--ink-3)" stroke-width="5" stroke-linecap="round" opacity=".28"/><text x="${x(h.year)}" y="${H-8}" text-anchor="middle" font-size="11.5" fill="var(--ink-3)" class="num">${String(h.year).slice(2)}</text>`; });
+  s+=`<path d="${hs.map((h,i)=>(i?'L':'M')+x(h.year)+' '+y(h.y)).join(' ')}" fill="none" stroke="var(--brand-2)" stroke-width="2"/>`;
+  hs.forEach(h=>s+=`<circle cx="${x(h.year)}" cy="${y(h.y)}" r="3.5" fill="var(--brand-2)"/>`);
+  (r.field_history||[]).forEach(h=>s+=`<circle cx="${x(h.year)}" cy="${y(h.y)}" r="3.5" fill="var(--surface)" stroke="var(--sky)" stroke-width="1.8"/>`);
+  s+=`<line x1="${x(fy)}" x2="${x(fy)}" y1="${y(r.yield.p10)}" y2="${y(r.yield.p90)}" stroke="var(--gold-fill)" stroke-width="12" stroke-linecap="round"/><rect x="${x(fy)-7}" y="${y(r.yield.p50)-3}" width="14" height="6" rx="3" fill="var(--ink)"/><text x="${x(fy)}" y="${H-8}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--gold)" class="num">${String(fy).slice(2)}</text></svg>`;
+  return s;
+}
+function chartTelemetry(data){
+  const W=640,H=220,pl=34,pr=34,pt=12,pb=26;
+  const x=scaleLin(0,data.length-1,pl,W-pr), ym=scaleLin(20,60,H-pb,pt), yt=scaleLin(5,35,H-pb,pt);
+  const pm=data.map((d,i)=>(i?'L':'M')+x(i)+' '+ym(d.moisture)).join(' '), pt2=data.map((d,i)=>(i?'L':'M')+x(i)+' '+yt(d.temp)).join(' ');
+  let s=svgOpen(W,H)+'<title>24 сағаттағы ылғалдылық пен температура</title>';
+  [20,30,40,50,60].forEach(t=>s+=`<line x1="${pl}" x2="${W-pr}" y1="${ym(t)}" y2="${ym(t)}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${pl-6}" y="${ym(t)+4}" text-anchor="end" font-size="11" fill="var(--sky)" class="num">${t}</text>`);
+  [10,20,30].forEach(t=>s+=`<text x="${W-pr+6}" y="${yt(t)+4}" font-size="11" fill="var(--gold)" class="num">${t}°</text>`);
+  data.forEach((d,i)=>{ if(i%4===0) s+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--ink-3)" class="num">${esc(d.ts)}</text>`; });
+  s+=`<path d="${pm} L${x(data.length-1)} ${H-pb} L${x(0)} ${H-pb}Z" fill="var(--sky)" opacity=".12"/><path d="${pm}" fill="none" stroke="var(--sky)" stroke-width="2.2"/><path d="${pt2}" fill="none" stroke="var(--gold-fill)" stroke-width="2.2" stroke-dasharray="6 4"/></svg>`;
+  return s;
+}
+function chartDonut(items){
+  const total=items.reduce((a,b)=>a+b.area,0); const cols=['var(--brand-2)','var(--sky)','var(--gold-fill)','var(--c-res)','var(--c-window)'];
+  let a0=-Math.PI/2, s=svgOpen(180,180)+'<title>Егіс алқаптарының құрылымы</title>'; const R=78,r=52,cx=90,cy=90;
+  items.forEach((it,i)=>{ const a1=a0+it.area/total*Math.PI*2-0.02, big=a1-a0>Math.PI?1:0;
+    s+=`<path d="M${cx+R*Math.cos(a0)} ${cy+R*Math.sin(a0)} A${R} ${R} 0 ${big} 1 ${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)} L${cx+r*Math.cos(a1)} ${cy+r*Math.sin(a1)} A${r} ${r} 0 ${big} 0 ${cx+r*Math.cos(a0)} ${cy+r*Math.sin(a0)}Z" fill="${cols[i%cols.length]}"/>`; a0+=it.area/total*Math.PI*2; });
+  return s+`<text x="90" y="88" text-anchor="middle" font-family="var(--serif)" font-size="24" font-weight="700" fill="var(--ink)" class="num">${nf(total)}</text><text x="90" y="106" text-anchor="middle" font-size="12" fill="var(--ink-3)">га</text></svg>`;
+}
+function barsSigned(items,unit){
+  const m=Math.max(...items.map(i=>Math.abs(i.delta)),.05);
+  return items.map(i=>{ const w=Math.abs(i.delta)/m*50; return `<div style="display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;margin-bottom:10px;font-size:13px">
+    <span style="color:var(--ink-2)">${esc(i.title)}</span>
+    <div style="position:relative;height:10px;background:var(--surface-2);border-radius:5px"><i style="position:absolute;top:0;bottom:0;border-radius:5px;${i.delta>=0?`left:50%;width:${w}%;background:var(--ok)`:`right:50%;width:${w}%;background:var(--bad)`}"></i><b style="position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--ink-3)"></b></div>
+    <span class="num" style="text-align:right;font-weight:600">${i.delta>0?'+':i.delta<0?'−':''}${nf(Math.abs(i.delta),2)}</span></div>`; }).join('');
+}
+function chartMC(r){
+  const W=640,H=230,pl=10,pr=10,pt=14,pb=30; const e=r.hist.edges,c=r.hist.counts,mx=Math.max(...c);
+  const x=scaleLin(e[0],e[e.length-1],pl,W-pr), y=v=>H-pb-v/mx*(H-pb-pt);
+  let s=svgOpen(W,H)+'<title>10 000 сценарий бойынша пайданың таралуы</title>';
+  c.forEach((v,i)=>{ const loss=(e[i]+e[i+1])/2<0; s+=`<rect x="${x(e[i])+.8}" y="${y(v)}" width="${Math.max(1,x(e[i+1])-x(e[i])-1.6)}" height="${H-pb-y(v)}" rx="2" fill="${loss?'var(--bad)':'var(--brand-2)'}" opacity=".85"/>`; });
+  if(e[0]<0&&e[e.length-1]>0) s+=`<line x1="${x(0)}" x2="${x(0)}" y1="${pt}" y2="${H-pb}" stroke="var(--ink)" stroke-dasharray="4 3"/><text x="${x(0)}" y="${H-8}" text-anchor="middle" font-size="11.5" fill="var(--ink)">0</text>`;
+  s+=`<line x1="${x(r.mean_profit)}" x2="${x(r.mean_profit)}" y1="${pt}" y2="${H-pb}" stroke="var(--gold)" stroke-width="2.5"/>`;
+  s+=`<text x="${pl}" y="${H-8}" font-size="11.5" fill="var(--ink-3)" class="num">${moneyShort(e[0])}</text><text x="${W-pr}" y="${H-8}" text-anchor="end" font-size="11.5" fill="var(--ink-3)" class="num">${moneyShort(e[e.length-1])}</text>`;
+  return s+`<line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="var(--line)"/></svg>`;
+}
+
+/* =====================================================================
+   5. БЕТТЕР
+   ===================================================================== */
+async function pgDashboard(el){
+  const d=await call('get_dashboard');
+  const tele=d.telemetry;
+  el.innerHTML=`<div class="ph"><div><h1>Шаруашылыққа шолу</h1><p>Күтілетін өнім мен пайда датчиктердің ағымдағы көрсеткіштері және болжам моделі бойынша есептеледі.</p></div>
+    <button class="btn" onclick="go('forecast')">${icon('trend')} Жаңа болжам</button></div>
+  <div class="strip">
+    <div><div class="v num">${nf(d.total_area)}<small>га</small></div><div class="l">Алқаптар ауданы</div></div>
+    <div><div class="v num">${nf(d.harvest_t)}<small>т</small></div><div class="l">Маусымдағы күтілетін өнім</div></div>
+    <div><div class="v num">${moneyShort(d.profit)}</div><div class="l">Салыққа дейінгі күтілетін пайда</div></div>
+    <div><div class="v num">${nf(d.avg_moisture,1)}<small>%</small></div><div class="l">Топырақтың орташа ылғалдылығы · ${d.sensors} датчик</div></div>
+  </div>
+  <div class="grid g-72">
+    <div class="stack">
+      <div class="panel"><h3>Ылғалдылық пен температура <span class="sub">соңғы 24 сағат</span></h3>${chartTelemetry(tele)}
+        <div class="legend" style="margin-top:8px"><span><i style="background:var(--sky)"></i>Топырақ ылғалдылығы, % (сол жақта)</span><span><i style="background:var(--gold-fill)"></i>Температура, °C (оң жақта)</span></div></div>
+      <div class="panel"><h3>Соңғы есептеулер</h3>${d.history.length? `<table><tbody>${d.history.map(h=>`<tr><td style="width:100px"><span class="chip">${esc(h.method)}</span></td><td>${esc(h.summary)}</td><td class="r hint num">${new Date(h.created_at.replace(' ','T')+(h.created_at.endsWith('Z')||h.created_at.includes('+')?'':'Z')).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td></tr>`).join('')}</tbody></table>`:
+        `<div class="empty" style="min-height:120px"><div>Әзірге есептеулер жоқ. Бір алқапқа болжамнан бастаңыз.</div></div>`}</div>
+    </div>
+    <div class="stack">
+      <div class="panel"><h3>Егістер</h3><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div style="width:170px">${chartDonut(d.crop_share)}</div>
+        <div class="legend" style="flex-direction:column;gap:8px">${d.crop_share.map((c,i)=>`<span><i style="background:${['var(--brand-2)','var(--sky)','var(--gold-fill)','var(--c-res)','var(--c-window)'][i%5]}"></i>${esc(c.name)} — ${nf(c.area)} га</span>`).join('')}</div></div></div>
+      <div class="panel"><h3>Модель жағдайы</h3>
+        <p style="color:var(--ink-2)">Random Forest тарихтың <b class="num">${nf(d.model.n_train)}</b> жазбасында оқытылған. Көрінбейтін деректердегі дәлдік (OOB R²): <b class="num">${d.model.oob_r2??'—'}</b>.</p>
+        <div class="note warn" style="margin-top:12px">Бұл нұсқада өнімділік тарихы демонстрациялық. Шаруашылық деректерін жүктеңіз — болжам өзіңіздікі болады.</div></div>
+      <div class="panel"><h3>Өнімділік тарихын импорттау</h3>
+        <p class="hint" style="margin-bottom:10px">CSV бағандарымен <b>year; crop; field; yield; moisture; temp; ph; rain; fert</b> (бөлгіш «;» немесе «,»). Жүктегеннен кейін модель сіздің деректеріңізде қайта оқытылады.</p>
+        <input class="input" id="imp-file" type="file" accept=".csv,text/csv" style="height:40px;padding:7px 14px">
+        <div class="hint" id="imp-msg" style="margin-top:8px">Дақыл атауы анықтамалықпен сәйкес болуы керек.</div></div>
+    </div></div>`;
+  $('#imp-file').onchange=async e=>{
+    const file=e.target.files[0]; if(!file) return;
+    const text=await file.text();
+    const lines=text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+    if(!lines.length) return toast('Бос файл');
+    const head=lines[0].split(/[;,]/).map(h=>h.trim().toLowerCase());
+    const idx={}; ['year','crop','field','yield','moisture','temp','ph','rain','fert'].forEach(k=>idx[k]=head.indexOf(k));
+    if(idx.year<0||idx.yield<0) return toast('Кем дегенде year және yield бағандары қажет');
+    const rows=lines.slice(1).map(ln=>{ const cells=ln.split(/[;,]/).map(c=>c.trim()); const r0={}; for(const k in idx){ if(idx[k]>=0) r0[k]=cells[idx[k]]; } return r0; });
+    $('#imp-msg').innerHTML='<span class="spin" style="display:inline-block;vertical-align:-4px;margin-right:8px"></span>Импорттаймыз және модельді қайта оқытамыз…';
+    const r=await call('import_history',JSON.stringify(rows));
+    $('#imp-msg').textContent = r.ok
+      ? `Импортталды ${r.imported} жазба, өткізілді ${r.skipped}.${r.fields_created?` Жасалған алқаптар: ${r.fields_created}.`:''}${r.crops_created?` Жаңа дақылдар: ${r.crops_created}.`:''} Модель дәлдігі (OOB R²): ${r.model.oob_r2??'—'}.`
+      : (r.error||'Импорт қатесі');
+    if(r.ok){ S.model=r.model; toast(`Модель ${nf(r.model.n_train)} жазбада қайта оқытылды`); }
+  };
+}
+
+function fcDefaults(){
+  const f=S.fields[0], c=S.crops.find(c=>c.id===f.crop_id)||S.crops[0];
+  return {field_id:f.id,crop_id:c.id,moisture:f.current_moisture,temp:f.current_temp,ph:f.ph_level,rain:300,fert:60,price:c.price_per_ton,cost:c.cost_per_ha};
+}
+function sliderHtml(id,label,min,max,step,val,unit){
+  return `<div class="slider"><div class="row"><label for="${id}"><span>${label}</span></label><output id="${id}-o" class="num">${nf(val,step<1?1:0)} ${unit}</output></div><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"></div>`;
+}
+async function pgForecast(el){
+  if(!S.fc) S.fc=fcDefaults(); const p=S.fc;
+  const proWhat=S.sub.features.whatif;
+  el.innerHTML=`<div class="ph"><div><h1>Өнімділік болжамы</h1><p>Модель алқаптың өнімділігін бағалайды және ықтимал мәндер ауқымын көрсетеді. Ауқым неғұрлым кең болса, белгісіздік соғұрлым жоғары.</p></div></div>
+  <div class="grid g-side">
+   <form class="panel" id="fc-form" onsubmit="return false">
+     <div class="field" style="margin-bottom:14px"><label for="fc-field">Алқап</label><select class="input" id="fc-field">${S.fields.map(f=>`<option value="${f.id}" ${f.id===p.field_id?'selected':''}>${esc(f.name)} · ${nf(f.area)} га</option>`).join('')}</select></div>
+     <div class="field" style="margin-bottom:18px"><label for="fc-crop">Дақыл</label><select class="input" id="fc-crop">${S.crops.map(c=>`<option value="${c.id}" ${c.id===p.crop_id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>
+     <div class="divider" style="margin:0 0 16px"></div>
+     ${sliderHtml('fc-moisture','Топырақ ылғалдылығы',10,70,1,p.moisture,'%')}
+     ${sliderHtml('fc-temp','Маусымның орташа температурасы',8,38,.5,p.temp,'°C')}
+     ${sliderHtml('fc-ph','Топырақ қышқылдығы, pH',4.5,8.5,.1,p.ph,'')}
+     ${sliderHtml('fc-rain','Маусымдағы жауын-шашын',100,500,10,p.rain,'мм')}
+     ${sliderHtml('fc-fert','Азот тыңайтқыштары',0,150,5,p.fert,'кг/га')}
+     <div class="divider" style="margin:4px 0 16px"></div>
+     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+       <div class="field"><label for="fc-price">Бағасы, ₸/т</label><input class="input num" id="fc-price" type="number" step="1000" value="${p.price}"></div>
+       <div class="field"><label for="fc-cost">Шығындар, ₸/га</label><input class="input num" id="fc-cost" type="number" step="1000" value="${p.cost}"></div>
+     </div>
+     <button class="btn" id="fc-run" style="width:100%;margin-top:20px">${icon('bolt')} Болжамды есептеу</button>
+     <p class="hint" style="margin-top:10px" id="fc-cost-note"></p>
+     <button class="link" id="fc-soil" type="button" style="margin-top:6px;font-size:13px">${icon('sprout')} Датчик жоқ па? Ылғалдылық пен құнарлылықты далалық тесттермен бағалаңыз</button>
+   </form>
+   <div id="fc-out"></div>
+  </div>`;
+  const out=$('#fc-out'); drawForecast();
+  const note=()=>{ const s=S.sub; $('#fc-cost-note').textContent = s.forecast_limit? `1 болжам есептен шығарылады. Осы айда ${s.forecast_limit} ішінен ${Math.max(0,s.forecast_limit-s.forecast_used)} қалды.`:'Сіздің тарифіңізде болжамдар лимитсіз.'; };
+  note();
+  $('#fc-soil').onclick=()=>go('soil');
+  const read=()=>{ ['moisture','temp','ph','rain','fert'].forEach(k=>p[k]=+$('#fc-'+k).value); p.price=+$('#fc-price').value; p.cost=+$('#fc-cost').value; };
+  const whatif=debounce(async()=>{ if(!S.fcRes||!S.sub.features.whatif) return; read(); const r=await call('forecast_whatif',p.field_id,p.crop_id,JSON.stringify(p)); if(r.ok){ S.fcRes=r; drawForecast(true);} },220);
+  ['moisture','temp','ph','rain','fert'].forEach(k=>$('#fc-'+k).addEventListener('input',e=>{ $('#fc-'+k+'-o').textContent=nf(+e.target.value,e.target.step<1?1:0)+' '+({moisture:'%',temp:'°C',ph:'',rain:'мм',fert:'кг/га'})[k]; read(); whatif(); }));
+  ['price','cost'].forEach(k=>$('#fc-'+k).addEventListener('change',()=>{read();whatif();}));
+  $('#fc-field').onchange=e=>{ const f=S.fields.find(f=>f.id==e.target.value); Object.assign(p,{field_id:f.id,moisture:f.current_moisture,temp:f.current_temp,ph:f.ph_level}); S.fcRes=null; pgForecast(el).then(()=>hydrateIcons(el)); };
+  $('#fc-crop').onchange=e=>{ const c=S.crops.find(c=>c.id==e.target.value); Object.assign(p,{crop_id:c.id,price:c.price_per_ton,cost:c.cost_per_ha}); S.fcRes=null; pgForecast(el).then(()=>hydrateIcons(el)); };
+  $('#fc-run').onclick=async()=>{ read(); const b=$('#fc-run'); b.disabled=true; b.innerHTML='<span class="spin"></span> Есептеудеміз…';
+    out.innerHTML='<div class="skeleton" style="height:420px"></div>';
+    const r=await call('forecast',p.field_id,p.crop_id,JSON.stringify(p)); b.disabled=false; b.innerHTML=icon('bolt')+' Болжамды есептеу';
+    if(locked(r)){ drawForecast(); return; } if(!r.ok){ toast(r.error); drawForecast(); return; }
+    S.fcRes=r; await refreshSub(r.subscription); note(); drawForecast(); };
+}
+function drawForecast(quiet){
+  const out=$('#fc-out'); if(!out) return; const r=S.fcRes;
+  if(!r){ out.innerHTML=`<div class="panel empty"><div class="big">Алқап пен дақылды таңдап, «Болжамды есептеу» түймесін басыңыз</div><div style="max-width:46ch">Сол жақтағы параметрлер алқап датчиктерінен алынған. Ауа райы немесе тыңайтқыштар өнімге қалай әсер ететінін тексеру үшін оларды өзгертуге болады.</div></div>`; return; }
+  const y=r.yield, canWhat=S.sub.features.whatif;
+  out.innerHTML=`<div class="stack">
+  <div class="panel">
+    <div class="range-hero"><div class="main num">${nf(y.p50,2)}<small>т/га</small></div>
+      <div class="side"><div>80% ықтималдық: <b class="num">${nf(y.p10,2)} – ${nf(y.p90,2)} т/га</b></div><div>${esc(r.crop.name)} · ${esc(r.field.name)} · ${nf(r.field.area)} га</div>
+      <div><span class="chip ${r.vs_base>=0?'ok':'bad'}">${r.vs_base>=0?'+':'−'}${nf(Math.abs(r.vs_base),1)}% анықтамалыққа қатысты</span></div></div></div>
+    ${chartDist(r)}
+    <div class="chart-note">Әр баған — осындай болжам берген модель ағаштарының саны. Алтын аймақ — P10–P90 ауқымы.</div>
+    <div class="tiles">
+      <div><div class="t">Жалпы өнім (медиана)</div><div class="n num">${nf(r.total_t.p50)} т</div></div>
+      <div><div class="t">Нашар жылдағы өнім (P10)</div><div class="n num">${nf(r.total_t.p10)} т</div></div>
+      <div><div class="t">Пайда, медиана</div><div class="n num" style="color:${r.profit.p50<0?'var(--bad)':'inherit'}">${moneyShort(r.profit.p50)}</div></div>
+      <div><div class="t">Нашар жылдағы пайда</div><div class="n num" style="color:${r.profit.p10<0?'var(--bad)':'inherit'}">${moneyShort(r.profit.p10)}</div></div>
+    </div>
+    ${canWhat? '<p class="hint" style="margin-top:14px">Сол жақтағы жүгірткілерді жылжытыңыз — болжам бірден қайта есептеледі және лимитті жұмсамайды.</p>':
+      `<div class="note" style="margin-top:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>Жүгірткілерді жылжытқанда болжамның қалай өзгеретінін көргіңіз келе ме? «Не болса» сценарийлері Pro тарифінде бар.</span><button class="btn gold sm" id="fc-up">${icon('lock')} Ашу</button></div>`}
+  </div>
+  <div class="grid g2">
+    <div class="panel"><h3>Болжамға не әсер етеді <span class="sub">т/га тарихтағы орташаға қатысты</span></h3>${barsSigned(r.influence)}
+      <div class="chart-note">Жасыл — фактор болжамды әдеттегі мәндерге қатысты көтереді, қызыл — төмендетеді.</div></div>
+    <div class="panel"><h3>Тарих және болжам <span class="sub">т/га</span></h3>${chartHistory(r)}
+      <div class="legend" style="margin-top:8px"><span><i style="background:var(--brand-2)"></i>шаруашылық бойынша орташа</span><span><i style="background:var(--surface);border:2px solid var(--sky);width:8px;height:8px;border-radius:50%"></i>осы алқап</span><span><i style="background:var(--gold-fill)"></i>болжам P10–P90</span></div></div>
+  </div>
+  <div class="panel"><h3>Нәтижені қалай оқу керек</h3><ul class="explain">${r.explain.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+    <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+      <button class="btn ghost" id="fc-cmp">${icon('scale')} Осы алқаптағы барлық дақылдарды салыстыру ${S.sub.features.compare?'':'<span class="chip pro">Pro</span>'}</button>
+      <button class="btn ghost" id="fc-rep">${icon('download')} Есепті жүктеп алу ${S.sub.features.report_free?'':`<span class="chip">${nf(S.report_price)} ₸</span>`}</button></div></div>
+  <div id="fc-compare"></div></div>`;
+  hydrateIcons(out);
+  const up=$('#fc-up'); if(up) up.onclick=()=>locked({locked:true,feature:'whatif',title:'«Не болса» сценарийлері',required:'pro',message:'«Не болса» сценарийлері Фермер Pro тарифінде қолжетімді'});
+  $('#fc-cmp').onclick=compareCrops; $('#fc-rep').onclick=()=>buyAndSaveReport(r);
+}
+async function compareCrops(){
+  const r=await call('forecast_compare',S.fc.field_id,JSON.stringify({rain:S.fc.rain,fert:S.fc.fert}));
+  if(locked(r)) return; if(!r.ok) return toast(r.error);
+  const mx=Math.max(...r.rows.map(x=>Math.abs(x.profit_ha)));
+  $('#fc-compare').innerHTML=`<div class="panel"><h3>«${esc(r.field)}» алқабындағы барлық дақылдар <span class="sub">гектарына түскен пайда бойынша</span></h3>
+   <table><thead><tr><th>Дақыл</th><th class="r">Өнімділік, т/га</th><th>Гектарына пайда</th><th class="r">Алқаптан түскен пайда</th></tr></thead><tbody>${r.rows.map((x,i)=>`<tr><td><b>${esc(x.name)}</b></td><td class="r num">${nf(x.yield,2)} <span class="hint">(${nf(x.yield_p10,1)}–${nf(x.yield_p90,1)})</span></td>
+   <td style="min-width:200px"><div style="display:flex;gap:10px;align-items:center"><div class="bar" style="flex:1"><i style="width:${Math.max(2,Math.abs(x.profit_ha)/mx*100)}%;background:${x.profit_ha<0?'var(--bad)':i===0?'var(--gold-fill)':'var(--brand-2)'}"></i></div><span class="num" style="width:90px;text-align:right">${moneyShort(x.profit_ha)}</span></div></td><td class="r num">${moneyShort(x.profit_total)}</td></tr>`).join('')}</tbody></table>
+   <p class="hint" style="margin-top:10px">Тек пайда бойынша. Топырақты, суды және маусымды «Дақыл таңдау» бөлімі ескереді.</p></div>`;
+  $('#fc-compare').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function reportHtml(r){
+  return `<!doctype html><html lang="kk"><meta charset="utf-8"><title>Өнімділік болжамы</title><style>body{font:15px/1.55 Georgia,serif;max-width:760px;margin:40px auto;color:#15231D}h1{font-size:28px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ccd;padding:8px;text-align:left}.n{font-size:44px;font-weight:700}.w{background:#f3e6c4;padding:10px 14px;border-radius:8px}</style>
+  <h1>Өнімділік болжамы: ${esc(r.crop.name)}, ${esc(r.field.name)}</h1><p>${new Date().toLocaleDateString('ru-RU')} · AgroChoice</p>
+  <div class="n">${r.yield.p50} т/га</div><p>Ауқым 80%: ${r.yield.p10}–${r.yield.p90} т/га. Ауданы: ${nf(r.field.area)} га.</p>
+  <table><tr><th>Көрсеткіш</th><th>P10</th><th>Медиана</th><th>P90</th></tr><tr><td>Өнімділік, т/га</td><td>${r.yield.p10}</td><td>${r.yield.p50}</td><td>${r.yield.p90}</td></tr><tr><td>Жалпы өнім, т</td><td>${nf(r.total_t.p10)}</td><td>${nf(r.total_t.p50)}</td><td>${nf(r.total_t.p90)}</td></tr><tr><td>Пайда, ₸</td><td>${nf(r.profit.p10)}</td><td>${nf(r.profit.p50)}</td><td>${nf(r.profit.p90)}</td></tr></table>
+  <h3>Параметрлер</h3><p>Ылғалдылық ${nf(r.params.moisture,1)}%, температура ${nf(r.params.temp,1)}°C, pH ${nf(r.params.ph,1)}, жауын-шашын ${r.params.rain} мм, тыңайтқыштар ${r.params.fert} кг/га. Бағасы ${nf(r.price)} ₸/т, шығындар ${nf(r.cost)} ₸/га.</p>
+  <h3>Түсініктемелер</h3><ul>${r.explain.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  <p class="w">Енгізілген деректер мен демонстрациялық тарих бойынша алдын ала баға. Агрономның кеңесін алмастырмайды және өнімнің кепілдігі болып табылмайды.</p></html>`;
+}
+async function buyAndSaveReport(r){
+  const title=`${r.crop.name} ${r.field.name} болжамы`;
+  const go_=async()=>{ closeModal(); const b=await call('buy_report',title); if(!b.ok) return toast(b.error); const s=await call('save_report',title,reportHtml(r)); if(b.charged) { const bb=await call('get_billing'); } toast(s.ok?(b.charged?`Есеп сақталды. Шегерілді ${nf(b.charged)} ₸ (демо). `:'Есеп сақталды. ')+(s.path||''):s.error); };
+  if(S.sub.features.report_free) return go_();
+  openModal(`<h2>Болжам бойынша есеп — ${nf(S.report_price)} ₸</h2><p style="color:var(--ink-2)">«Бастау» тарифінде есептер жеке-жеке сатып алынады. Pro тарифінде олар жазылымға кіреді.</p><div class="note" style="margin-top:14px">Демо-режимдегі төлем: ақша есептен шығарылмайды, жазба төлемдер тарихында пайда болады.</div>
+   <div class="actions"><button class="btn ghost" onclick="closeModal()">Бас тарту</button><button class="btn" id="m-buy">Сатып алу және жүктеп алу</button></div>`);
+  $('#m-buy').onclick=go_;
+}
+
+/* ---- Карта және датчиктер ---- */
+const FIELD_SHAPES = {1:[[300,40],[600,50],[620,200],[290,212]],4:[[50,150],[268,170],[258,372],[38,352]],3:[[648,150],[862,172],[850,362],[638,350]],2:[[300,250],[620,240],[642,482],[282,492]]};
+const centroid = pts => [pts.reduce((a,p)=>a+p[0],0)/pts.length, pts.reduce((a,p)=>a+p[1],0)/pts.length];
+const wetColor = m => { const t=Math.min(1,Math.max(0,(m-20)/40)); return `hsl(${42+t*148} ${30+t*20}% ${72-t*22}%)`; };
+async function pgMap(el){
+  const [sens,logi]=await Promise.all([call('get_sensors'),call('get_logistics')]); S.live=sens.live;
+  el.innerHTML=`<div class="ph"><div><h1>Карта және датчиктер</h1><p>Алқаптар сызбасы: түс топырақ ылғалдылығын көрсетеді. Нүктелер — датчиктер, белгішелер — техника.</p></div>
+    <span class="chip ${sens.live?'ok':'pro'}" id="live-chip">${sens.live?'● Әр 3 с сайын жаңарады':icon('lock')+' Көрініс · тікелей деректер — Pro'}</span></div>
+  <div class="grid g-72"><div class="mapbox" id="mapbox"></div>
+  <div class="stack"><div class="panel"><h3>Датчиктер</h3><div id="sensor-list"></div></div>
+  <div class="panel"><h3>Техника</h3>${logi.map(v=>`<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between"><b>${esc(v.vehicle_name)}</b><span class="chip ${v.status==='Жолда'?'ok':''}">${esc(v.status)}</span></div><div class="hint">${esc(v.vehicle_type)}</div><div class="bar" style="margin-top:6px"><i style="width:${v.progress*100}%;background:var(--brand-2)"></i></div></div>`).join('')}</div></div></div>`;
+  S.mapState={logi}; drawMap(sens.sensors);
+  if(sens.live) S.timer=setInterval(async()=>{ const s=await call('get_sensors'); const f=await call('get_fields'); S.fields=f; if(S.page==='map') drawMap(s.sensors); },3000);
+}
+function drawMap(sensors){
+  const logi=S.mapState.logi; const W=900,H=540;
+  const toXY=(lat,lng)=>[(lng-71.40)/0.08*W,(51.20-lat)/0.07*H];
+  let s=svgOpen(W,H)+'<title>Шаруашылық алқаптарының сызбасы</title><rect width="900" height="540" fill="var(--surface-2)"/>';
+  for(let i=1;i<9;i++) s+=`<line x1="${i*100}" x2="${i*100}" y1="0" y2="${H}" stroke="var(--line)" opacity=".6"/>`; for(let i=1;i<6;i++) s+=`<line y1="${i*90}" y2="${i*90}" x1="0" x2="${W}" stroke="var(--line)" opacity=".6"/>`;
+  S.fields.forEach((f,i)=>{ const pts=FIELD_SHAPES[i+1]; if(!pts) return; const [cx,cy]=centroid(pts);
+    s+=`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${wetColor(f.current_moisture)}" stroke="var(--brand)" stroke-width="2" stroke-linejoin="round"><title>${esc(f.name)}: ылғалдылық ${nf(f.current_moisture,1)}%</title></polygon>`;
+    s+=`<text x="${cx}" y="${cy-8}" text-anchor="middle" font-family="var(--serif)" font-size="19" font-weight="700" fill="#15231D">${esc(f.name)}</text><text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="13" fill="#15231D" class="num">${nf(f.area)} га · ${esc(f.crop_name||'')}</text><text x="${cx}" y="${cy+34}" text-anchor="middle" font-size="13" font-weight="600" fill="#15231D" class="num">${nf(f.current_moisture,1)}% · ${nf(f.predicted_yield,2)} т/га</text>`;
+    sensors.filter(x=>x.field_id===f.id).forEach((x,i)=>{ const dx=(i?1:-1)*36; s+=`<circle cx="${cx+dx}" cy="${cy+60}" r="6" fill="${x.battery_level>20?'var(--ok)':'var(--bad)'}" stroke="#fff" stroke-width="2"><title>${x.sensor_type==='moisture'?'Ылғалдылық':'Температура'}: ${nf(x.current_value,1)} · батарея ${x.battery_level}%</title></circle>`; });
+  });
+  logi.forEach(v=>{ const [x0,y0]=toXY(v.location_lat,v.location_lng),[x1,y1]=toXY(v.destination_lat,v.destination_lng);
+    if(x0!==x1||y0!==y1) s+=`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="var(--brand)" stroke-width="2" stroke-dasharray="6 5"/>`;
+    s+=`<g transform="translate(${x0-13} ${y0-13})"><rect width="26" height="26" rx="7" fill="var(--brand)"/><g transform="translate(4 4) scale(.75)" stroke="#fff" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS.truck}"/></g><title>${esc(v.vehicle_name)}</title></g>`; });
+  s+=`<g transform="translate(20 500)"><line x2="100" stroke="var(--ink)" stroke-width="2"/><text y="-8" font-size="12" fill="var(--ink)">≈ 1 км</text></g></svg>`;
+  $('#mapbox').innerHTML=s;
+  $('#sensor-list').innerHTML=S.fields.map(f=>{ const m=sensors.find(x=>x.field_id===f.id&&x.sensor_type==='moisture'),t=sensors.find(x=>x.field_id===f.id&&x.sensor_type==='temperature'); const low=Math.min(m?.battery_level??100,t?.battery_level??100);
+    return `<div class="sensor-row"><div style="flex:1"><div style="font-weight:600">${esc(f.name)}</div><div class="hint">батарея ${low}%${low<=20?' · ауыстыру қажет':''}</div></div><div style="text-align:right"><b class="num" style="color:var(--sky)">${m?nf(m.current_value,1):'—'}%</b> <span class="hint">/</span> <b class="num" style="color:var(--gold)">${t?nf(t.current_value,1):'—'}°</b></div></div>`; }).join('');
+}
+
+/* ---- Алқаптар мен дақылдар ---- */
+let fq={search:'',sort:'id'};
+async function pgFields(el){
+  S.fields=await call('get_fields'); const cl=['ok','','pro'];
+  el.innerHTML=`<div class="ph"><div><h1>Алқаптар</h1><p>Алқап қосу, өңдеу, жою; атауы немесе дақылы бойынша іздеу. Кластерлер KMeans әдісімен есептеледі.</p></div><button class="btn" id="f-add">+ Алқап қосу</button></div>
+  <div class="toolbar"><input class="input" id="f-search" placeholder="Іздеу: алқап немесе дақыл" value="${esc(fq.search)}"><select class="input" id="f-sort">${[['id','Қосылу реті'],['name','Атауы'],['area','Ауданы'],['current_moisture','Ылғалдылық'],['predicted_yield','Болжам']].map(([k,t])=>`<option value="${k}" ${fq.sort===k?'selected':''}>Сұрыптау: ${t}</option>`).join('')}</select></div>
+  <div class="panel" style="padding:8px;overflow-x:auto"><table><thead><tr><th>Алқап</th><th class="r">Ауданы</th><th>Топырақ</th><th class="r">pH</th><th>Ылғалдылық</th><th>Дақыл</th><th class="r">Болжам</th><th>Кластер</th><th class="r">Әрекет</th></tr></thead><tbody id="f-body"></tbody></table></div>`;
+  const draw=()=>{ const q=fq.search.toLowerCase(), k=fq.sort;
+    const rows=S.fields.filter(f=>(f.name+' '+f.crop_name).toLowerCase().includes(q)).sort((a,b)=>k==='name'?a.name.localeCompare(b.name,'kk'):k==='id'?a.id-b.id:b[k]-a[k]);
+    $('#f-body').innerHTML=rows.map(f=>`<tr><td><b>${esc(f.name)}</b></td><td class="r num">${nf(f.area)} га</td><td>${esc(f.soil_type)}<div class="hint">құнарлылық ${esc(f.fertility)} · су ${esc(f.water_avail)}</div></td><td class="r num">${nf(f.ph_level,1)}</td>
+    <td><div style="display:flex;gap:8px;align-items:center"><div class="bar" style="width:70px"><i style="width:${f.current_moisture}%"></i></div><span class="num">${nf(f.current_moisture,1)}%</span></div></td><td>${esc(f.crop_name)}<div class="hint">алдыңғы: ${esc(f.prev_crop_name||'—')}</div></td>
+    <td class="r num"><b>${nf(f.predicted_yield,2)}</b> т/га</td><td><span class="chip ${cl[f.cluster_id%3]}">Кластер ${f.cluster_id+1}</span></td>
+    <td class="r" style="white-space:nowrap"><button class="btn ghost sm" data-edit="${f.id}">Өңдеу</button> <button class="btn ghost sm" data-del="${f.id}">Жою</button></td></tr>`).join('')||'<tr><td colspan="9" class="hint">Ештеңе табылмады</td></tr>';
+    $$('[data-edit]',el).forEach(b=>b.onclick=()=>fieldForm(el,S.fields.find(f=>f.id==b.dataset.edit)));
+    $$('[data-del]',el).forEach(b=>b.onclick=()=>{ const f=S.fields.find(f=>f.id==b.dataset.del);
+      openModal(`<h2>Алқапты жою керек пе?</h2><p style="color:var(--ink-2)">«${esc(f.name)}» (${nf(f.area)} га) және оның датчиктері жойылады. Бұл әрекет қайтарылмайды.</p><div class="actions"><button class="btn ghost" onclick="closeModal()">Бас тарту</button><button class="btn" id="m-del">Иә, жою</button></div>`);
+      $('#m-del').onclick=async()=>{ const r=await call('delete_field',f.id); closeModal(); if(!r.ok) return toast(r.error); resetSelections(); toast('Алқап жойылды'); go('fields'); }; }); };
+  $('#f-search').oninput=e=>{ fq.search=e.target.value; draw(); };
+  $('#f-sort').onchange=e=>{ fq.sort=e.target.value; draw(); };
+  $('#f-add').onclick=()=>fieldForm(el,null);
+  draw();
+}
+function resetSelections(){ S.fc=null; S.fcRes=null; S.sel={}; S.mc={}; S.soil={}; }
+function fieldForm(el,f){
+  const v=f||{name:'',area:100,soil_type:'Қара топырақ',ph_level:6.8,fertility:'орташа',water_avail:'орташа',crop_id:S.crops[0].id,current_moisture:35,current_temp:22};
+  const inp=(k,t,type='number')=>`<div class="field"><label for="ff-${k}">${t}</label><input class="input" id="ff-${k}" type="${type}" step="any" value="${esc(v[k])}"></div>`;
+  const sel=(k,t,o)=>`<div class="field"><label for="ff-${k}">${t}</label><select class="input" id="ff-${k}">${o.map(([a,b])=>`<option value="${a}" ${v[k]==a?'selected':''}>${esc(b)}</option>`).join('')}</select></div>`;
+  const lv=['төмен','орташа','жоғары'].map(x=>[x,x]);
+  openModal(`<h2>${f?'Алқапты өңдеу':'Жаңа алқап'}</h2><div class="form2">${inp('name','Атауы','text')}${inp('area','Ауданы, га')}${sel('soil_type','Топырақ',['Қара топырақ','Қара қоңыр','Сұр топырақ'].map(x=>[x,x]))}${sel('crop_id','Дақыл',S.crops.map(c=>[c.id,c.name]))}${inp('ph_level','pH')}${inp('current_moisture','Ылғалдылық, %')}${inp('current_temp','Температура, °C')}${sel('fertility','Құнарлылық',lv)}${sel('water_avail','Су қамтамасы',lv)}</div>
+  <div class="err" id="ff-err"></div><div class="actions"><button class="btn ghost" onclick="closeModal()">Бас тарту</button><button class="btn" id="ff-save">Сақтау</button></div>`,true);
+  $('#ff-save').onclick=async()=>{ const d={}; ['name','soil_type','fertility','water_avail'].forEach(k=>d[k]=$('#ff-'+k).value); ['area','crop_id','ph_level','current_moisture','current_temp'].forEach(k=>d[k]=+$('#ff-'+k).value);
+    const r=f?await call('update_field',f.id,d):await call('create_field',d); if(!r.ok){ $('#ff-err').textContent=r.error; return; } closeModal(); resetSelections(); toast('Алқап сақталды'); go('fields'); };
+}
+async function pgCrops(el){
+  const cats=['Барлығы',...new Set(S.crops.map(c=>c.category))]; let cur='Барлығы', q='';
+  const draw=()=>{ el.innerHTML=`<div class="ph"><div><h1>Дақылдар анықтамалығы</h1><p>Салыстыруға арналған анықтамалық мәндер. Бағалар мен шығындар — демонстрациялық: болжам формасына өз мәндеріңізді енгізіңіз.</p></div></div>
+  <div class="toolbar"><input class="input" id="c-search" placeholder="Дақылды іздеу" value="${esc(q)}"></div><div class="chips" style="margin-bottom:16px">${cats.map(c=>`<button class="tog" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('')}</div>
+  <div class="panel" style="padding:8px"><table><thead><tr><th>Дақыл</th><th>Топ</th><th class="r">Су</th><th class="r">pH</th><th class="r">Маусым, күн</th><th class="r">Өнімділік</th><th class="r">Шығындар, ₸/га</th><th class="r">Бағасы, ₸/т</th></tr></thead><tbody>
+  ${S.crops.filter(c=>(cur==='Барлығы'||c.category===cur)&&c.name.toLowerCase().includes(q.toLowerCase())).map(c=>`<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.category)}</td><td class="r num">${c.water_req}</td><td class="r num">${c.soil_ph_min}–${c.soil_ph_max}</td><td class="r num">${c.growing_days}</td><td class="r num">${c.base_yield} т/га</td><td class="r num">${nf(c.cost_per_ha)}</td><td class="r num">${nf(c.price_per_ton)}</td></tr>`).join('')}</tbody></table></div>`;
+    $$('.tog',el).forEach(b=>b.onclick=()=>{cur=b.dataset.c;draw();}); $('#c-search').oninput=e=>{q=e.target.value;draw();const i=$('#c-search');i.focus();i.setSelectionRange(q.length,q.length);}; };
+  draw();
+}
+
+/* ---- Дақыл таңдау (WSM / TOPSIS / AHP) ---- */
+async function pgSelect(el){
+  const sel=S.sel; if(!sel.field_id){ Object.assign(sel,{field_id:S.fields[0].id,crop_ids:S.crops.slice(0,6).map(c=>c.id),window:120,method:'wsm',weights:{soil:25,water:20,window:15,econ:25,res:15}}); }
+  const total=()=>Object.values(sel.weights).reduce((a,b)=>a+b,0);
+  el.innerHTML=`<div class="ph"><div><h1>Дақыл таңдау</h1><p>Бес критерий, сіздің салмақтарыңыз, әрқайсысының ашық үлесі. Экономика үшін өнімділік модель болжамынан алынады.</p></div></div>
+  <div class="grid g-side"><div class="panel">
+    <div class="field" style="margin-bottom:14px"><label for="s-field">Алқап</label><select class="input" id="s-field">${S.fields.map(f=>`<option value="${f.id}" ${f.id===sel.field_id?'selected':''}>${esc(f.name)}</option>`).join('')}</select></div>
+    <div class="field" style="margin-bottom:14px"><span style="font-size:12.5px;color:var(--ink-2);font-weight:500">Салыстыруға арналған дақылдар</span><div class="chips" id="s-crops">${S.crops.map(c=>`<button class="tog" aria-pressed="${sel.crop_ids.includes(c.id)}" data-id="${c.id}">${esc(c.name)}</button>`).join('')}</div></div>
+    ${sliderHtml('s-window','Қолжетімді вегетация кезеңі',70,170,5,sel.window,'күн')}
+    <div class="field" style="margin-bottom:16px"><span style="font-size:12.5px;color:var(--ink-2);font-weight:500">Әдіс</span><div class="seg" id="s-method"><button aria-pressed="${sel.method==='wsm'}" data-m="wsm">WSM</button><button aria-pressed="${sel.method==='topsis'}" data-m="topsis">TOPSIS ${S.sub.features.topsis?'':'<span class="chip pro">Ent</span>'}</button></div></div>
+    <div class="divider" style="margin-top:4px"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><b>Критерийлердің маңыздылығы</b><button class="btn ghost sm" id="s-ahp">${icon('sliders')} AHP арқылы ${S.sub.features.ahp?'':'<span class="chip pro">Pro</span>'}</button></div>
+    <div id="s-weights"></div>
+    <button class="btn" id="s-run" style="width:100%;margin-top:14px">${icon('play')} Рейтингті есептеу</button>
+  </div><div id="s-out"><div class="panel empty"><div class="big">Рейтинг осында көрінеді</div><div style="max-width:44ch">Әр баған қай критерий дақылға қанша балл әкелгенін көрсетеді.</div></div></div></div>`;
+  const drawW=()=>{ const t=total()||1; $('#s-weights').innerHTML=Object.keys(CRIT_FULL).map(k=>`<div class="slider"><div class="row"><label for="w-${k}"><span style="display:inline-flex;gap:8px;align-items:center"><i style="width:10px;height:10px;border-radius:3px;background:${CRIT_COLORS[k]}"></i>${CRIT_FULL[k]}</span></label><output class="num" id="wo-${k}">${nf(sel.weights[k]/t*100)}%</output></div><input type="range" id="w-${k}" min="0" max="100" value="${sel.weights[k]}"></div>`).join('');
+    Object.keys(CRIT_FULL).forEach(k=>$('#w-'+k).oninput=e=>{ sel.weights[k]=+e.target.value; const t=total()||1; Object.keys(CRIT_FULL).forEach(j=>$('#wo-'+j).textContent=nf(sel.weights[j]/t*100)+'%'); }); };
+  drawW();
+  $('#s-field').onchange=e=>sel.field_id=+e.target.value;
+  $$('#s-crops .tog').forEach(b=>b.onclick=()=>{ const id=+b.dataset.id; sel.crop_ids=sel.crop_ids.includes(id)?sel.crop_ids.filter(x=>x!==id):[...sel.crop_ids,id]; b.setAttribute('aria-pressed',sel.crop_ids.includes(id)); });
+  $('#s-window').oninput=e=>{ sel.window=+e.target.value; $('#s-window-o').textContent=sel.window+' күн'; };
+  $$('#s-method button').forEach(b=>b.onclick=()=>{ sel.method=b.dataset.m; $$('#s-method button').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
+  $('#s-ahp').onclick=openAHP;
+  $('#s-run').onclick=async()=>{ if(sel.crop_ids.length<2) return toast('Кемінде екі дақылды таңдаңыз'); const b=$('#s-run'); b.disabled=true;
+    const r=await call('analyze',sel.field_id,JSON.stringify(sel)); b.disabled=false; if(locked(r)){ sel.method='wsm'; $$('#s-method button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==='wsm')); return; } if(!r.ok) return toast(r.error); drawSelectResult(r); };
+  S.drawW=drawW;
+}
+function drawSelectResult(r){
+  const isW=r.method==='wsm'; const keys=Object.keys(CRIT_FULL);
+  $('#s-out').innerHTML=`<div class="stack"><div class="panel"><h3>${isW?'WSM рейтингі':'TOPSIS рейтингі'} <span class="sub">алқап «${esc(r.field)}»</span></h3>
+   ${isW?`<div class="legend" style="margin-bottom:6px">${keys.map(k=>`<span><i style="background:${CRIT_COLORS[k]}"></i>${CRIT_TITLES[k]}</span>`).join('')}</div>`:'<p class="hint" style="margin-bottom:6px">TOPSIS нәтижелерді тамаша шешімге жақындығы бойынша саралайды; критерийлер бойынша үлес бөлінбейді.</p>'}
+   ${r.results.map(x=>`<div class="rank ${x.rank===1?'first':''}"><div class="pos num">${x.rank}</div><div><div style="font-weight:600">${esc(x.name)}</div><div class="hint num">${nf(x.pred_yield,2)} т/га · пайда ${moneyShort(x.profit_ha)}/га</div>
+     ${isW?`<div class="stackbar" title="Критерийлердің бағаға үлесі">${keys.map(k=>`<i style="width:${x.contrib[k]*100}%;background:${CRIT_COLORS[k]}" title="${CRIT_FULL[k]}: ${nf(x.contrib[k]*100,1)} б."></i>`).join('')}</div>`:''}</div><div class="score num">${nf(x.score,1)}</div></div>`).join('')}</div>
+   ${r.explain.length?`<div class="panel"><h3>Неліктен солай</h3><ul class="explain">${r.explain.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}
+   ${r.sensitivity.length?`<div class="panel"><h3>Шешімнің тұрақтылығы</h3><p class="hint" style="margin-bottom:10px">Әр критерийдің салмағын 0-ден ×3-ке дейін өзгертіп, көшбасшы ауыса ма екенін қараймыз.</p>${r.sensitivity.map(s=>`<div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)"><span class="chip ${s.stable?'ok':'bad'}" style="width:92px;justify-content:center">${s.stable?'Тұрақты':'Өзгереді'}</span><div><b>${esc(CRIT_FULL[s.key])}</b>${s.stable?'<div class="hint">көшбасшы критерийдің кез келген салмағында сақталады (×0–×3)</div>':`<div class="hint">Салмағы ×${s.range[1]} немесе одан жоғары болғанда көшбасшы мынаған ауысады: «${esc(s.alt_leader||'')}»</div>`}</div></div>`).join('')}</div>`:''}</div>`;
+}
+function openAHP(){
+  if(!S.sub.features.ahp) return locked({locked:true,feature:'ahp',title:'AHP критерий салмақтары',required:'pro',message:'AHP критерий салмақтары Фермер Pro тарифінде қолжетімді'});
+  const keys=Object.keys(CRIT_FULL); const pairs=[]; for(let i=0;i<5;i++) for(let j=i+1;j<5;j++) pairs.push([i,j]); const val=pairs.map(()=>0);
+  const lab=v=>v===0?'тең':(v>0?`сол жағы маңыздырақ ×${1+v}`:`оң жағы маңыздырақ ×${1-v}`);
+  openModal(`<h2>AHP бойынша салмақтарды орнату</h2><p style="color:var(--ink-2);margin-bottom:14px">Критерийлерді жұптап салыстырыңыз: жүгірткіні маңыздырақ жаққа жылжытыңыз. Саати шкаласы: ×1 — тең, ×9 — ең жоғары артықшылық.</p>
+  ${pairs.map(([i,j],n)=>`<div style="display:grid;grid-template-columns:1fr 150px 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)"><div style="text-align:right;font-weight:600;font-size:13px">${CRIT_TITLES[keys[i]]}</div><div><input type="range" min="-8" max="8" value="0" data-n="${n}" aria-label="${CRIT_TITLES[keys[i]]} немесе ${CRIT_TITLES[keys[j]]}"><div class="hint" style="text-align:center" id="al-${n}">тең</div></div><div style="font-weight:600;font-size:13px">${CRIT_TITLES[keys[j]]}</div></div>`).join('')}
+  <div class="note" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center"><span>Келісімділік индексі (CR): шекті мән 0,1</span><b class="serif" style="font-size:22px" id="ahp-cr">—</b></div><div id="ahp-w" style="margin-top:12px"></div>
+  <div class="actions"><button class="btn ghost" onclick="closeModal()">Жабу</button><button class="btn" id="ahp-apply" disabled>Салмақтарды қолдану</button></div>`,true);
+  let last=null;
+  const calc=debounce(async()=>{ const m=[...Array(5)].map(()=>Array(5).fill(1)); pairs.forEach(([i,j],n)=>{ const v=val[n], a=v>=0?1+v:1/(1-v); m[i][j]=a; m[j][i]=1/a; });
+    const r=await call('calculate_ahp',JSON.stringify(m)); if(locked(r)||!r.ok) return; last=r; $('#ahp-cr').textContent=nf(r.cr,3); $('#ahp-cr').style.color=r.is_consistent?'var(--ok)':'var(--bad)';
+    $('#ahp-w').innerHTML=r.keys.map((k,i)=>`<div style="display:grid;grid-template-columns:110px 1fr 50px;gap:10px;align-items:center;margin-bottom:6px;font-size:13px"><span>${CRIT_TITLES[k]}</span><div class="bar"><i style="width:${r.weights[i]*100}%;background:${CRIT_COLORS[k]}"></i></div><b class="num" style="text-align:right">${nf(r.weights[i]*100)}%</b></div>`).join('')+(r.is_consistent?'':'<p class="hint" style="color:var(--bad)">Бағалар бір-біріне қайшы — салыстыруларды қайта қараңыз.</p>');
+    $('#ahp-apply').disabled=false; },150);
+  $$('#modal input[type=range]').forEach(inp=>inp.oninput=()=>{ const n=+inp.dataset.n; val[n]=+inp.value; $('#al-'+n).textContent=lab(val[n]); calc(); });
+  $('#ahp-apply').onclick=()=>{ last.keys.forEach((k,i)=>S.sel.weights[k]=Math.round(last.weights[i]*100)); S.drawW(); closeModal(); toast('Салмақтар қолданылды'); };
+  calc();
+}
+
+/* ---- Тәуекелдер (Монте-Карло) ---- */
+async function pgRisk(el){
+  const f0=S.fields[0], c0=S.crops.find(c=>c.id===f0.crop_id);
+  const m=S.mc; if(!m.crop_id) Object.assign(m,{field_id:f0.id,crop_id:c0.id,yield:c0.base_yield,cost:c0.cost_per_ha,price:c0.price_per_ton,area:f0.area,y_cv:15,p_cv:10,rho:-30});
+  el.innerHTML=`<div class="ph"><div><h1>Тәуекелдер мен пайда</h1><p>10 000 сценарий, өнімділік пен баға ауытқуларымен. Шаруашылықтың қаншалықты жиі шығынға ұшырайтынын көрсетеді.</p></div></div>
+  <div class="grid g-side"><div class="panel">
+   <div class="field" style="margin-bottom:12px"><label for="r-crop">Дақыл</label><select class="input" id="r-crop">${S.crops.map(c=>`<option value="${c.id}" ${c.id===m.crop_id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>
+   <div class="field" style="margin-bottom:12px"><label for="r-field">Алқап (ауданы)</label><select class="input" id="r-field">${S.fields.map(f=>`<option value="${f.id}" ${f.id===m.field_id?'selected':''}>${esc(f.name)} · ${nf(f.area)} га</option>`).join('')}</select></div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div class="field"><label for="r-yield">Өнімділік, т/га</label><input class="input num" id="r-yield" type="number" step=".1" value="${m.yield}"></div>
+    <div class="field"><label for="r-area">Ауданы, га</label><input class="input num" id="r-area" type="number" step="50" value="${m.area}"></div>
+    <div class="field"><label for="r-cost">Шығындар, ₸/га</label><input class="input num" id="r-cost" type="number" step="1000" value="${m.cost}"></div>
+    <div class="field"><label for="r-price">Бағасы, ₸/т</label><input class="input num" id="r-price" type="number" step="1000" value="${m.price}"></div></div>
+   <div style="margin-top:16px">${sliderHtml('r-ycv','Өнімділік шашырауы',5,40,1,m.y_cv,'%')}${sliderHtml('r-pcv','Баға шашырауы',2,40,1,m.p_cv,'%')}${sliderHtml('r-rho','Өнім–баға байланысы (ρ)',-80,80,5,m.rho,'%')}</div>
+   <p class="hint">ρ &lt; 0 — мол өнім бағаны төмендетеді («өнім эффектісі»). Мұндай сценарий астық нарығын шынайырақ көрсетеді.</p>
+   <button class="btn" id="r-run" style="width:100%">${icon('play')} 10 000 итерацияны іске қосу ${S.sub.features.montecarlo?'':'<span class="chip pro">Pro</span>'}</button></div>
+  <div id="r-out"><div class="panel empty"><div class="big">Симуляцияны іске қосыңыз</div><div style="max-width:44ch">Өнімділік пен баға анықтамалықтан алынды. Болжамнан алынған мәндерді қолданған жөн.</div></div></div></div>`;
+  const rd=()=>{ ['yield','area','cost','price'].forEach(k=>m[k]=+$('#r-'+k).value); m.y_cv=+$('#r-ycv').value; m.p_cv=+$('#r-pcv').value; m.rho=+$('#r-rho').value; };
+  $('#r-crop').onchange=e=>{ const c=S.crops.find(c=>c.id==e.target.value); Object.assign(m,{crop_id:c.id,yield:c.base_yield,cost:c.cost_per_ha,price:c.price_per_ton}); pgRisk(el).then(()=>hydrateIcons(el)); };
+  $('#r-field').onchange=e=>{ const f=S.fields.find(f=>f.id==e.target.value); Object.assign(m,{field_id:f.id,area:f.area}); pgRisk(el).then(()=>hydrateIcons(el)); };
+  $('#r-ycv').oninput=e=>$('#r-ycv-o').textContent=e.target.value+' %'; $('#r-pcv').oninput=e=>$('#r-pcv-o').textContent=e.target.value+' %';
+  $('#r-rho').oninput=e=>$('#r-rho-o').textContent=(e.target.value>0?'+':'')+e.target.value+' %';
+  $('#r-run').onclick=async()=>{ rd(); const b=$('#r-run'); b.disabled=true; const r=await call('run_monte_carlo',JSON.stringify(m)); b.disabled=false; if(locked(r)) return; if(!r.ok) return toast(r.error);
+    $('#r-out').innerHTML=`<div class="stack"><div class="panel"><h3>Пайданың таралуы <span class="sub">${nf(r.iterations)} сценарий</span></h3>${chartMC(r)}<div class="chart-note">Қызыл бағандар — шығынды сценарийлер. Алтын сызық — орташа пайда.</div>
+     <div class="tiles"><div><div class="t">Күтілетін пайда</div><div class="n num">${moneyShort(r.mean_profit)}</div></div><div><div class="t">Нашар жыл (5%)</div><div class="n num" style="color:${r.var_95<0?'var(--bad)':'inherit'}">${moneyShort(r.var_95)}</div></div><div><div class="t">Шығын ықтималдығы</div><div class="n num">${nf(r.prob_loss_percent,1)}%</div></div><div><div class="t">Шығынның табыстылығы</div><div class="n num">${nf(r.roi_percent)}%</div></div></div></div>
+     <div class="note">Нашар жыл (VaR 95%): сценарийлердің 5%-ында пайда осы мәннен де төмен. 90% сценарий ауқымы: ${moneyShort(r.p5)} – ${moneyShort(r.p95)}.</div></div>`; };
+}
+
+/* ---- Тарифтер және төлемдер ---- */
+let billing='month';
+async function pgPlans(el){
+  const b=await call('get_billing'); S.sub=b.subscription; renderTopbar(); const P=S.plans, cur=S.sub.plan;
+  const price=(p)=> billing==='year'? p.price_year: p.price_month;
+  el.innerHTML=`<div class="ph"><div><h1>Тарифтер</h1><p>Пайдаланғаныңыз үшін ғана төлеңіз. Тегін бастаңыз, ал шаруашылық өскенде Pro-ға көшіңіз.</p></div>
+   <div class="seg" id="bill-seg"><button aria-pressed="${billing==='month'}" data-b="month">Айлық</button><button aria-pressed="${billing==='year'}" data-b="year">Жылдық · −20%</button></div></div>
+   <div class="plans">${['free','pro','enterprise'].map(id=>{ const p=P[id]; const isCur=cur===id; const rank=p.rank, curRank=P[cur].rank;
+     return `<div class="plan ${id==='pro'?'feat':''} ${isCur?'current':''}">${id==='pro'?'<span class="badge chip pro">Жиі таңдалады</span>':''}
+       <div><h3>${esc(p.name)}</h3><div class="hint">${esc(p.tagline)}</div></div>
+       <div class="price num">${id==='free'?'0 ₸':nf(price(p))+' ₸'}<small>${id==='free'?'':billing==='year'?'жылына':'айына'}</small></div>
+       <ul>${p.bullets.map(t=>`<li>${icon('check')}<span>${esc(t)}</span></li>`).join('')}</ul>
+       ${isCur? `<button class="btn ghost" disabled>Сіздің тарифіңіз${S.sub.status==='trial'?' (сынақ)':''}</button>`:
+         id==='free'? `<button class="btn ghost" id="p-cancel">«Бастау» тарифіне өту</button>`:
+         `<button class="btn ${id==='pro'?'gold':''}" data-plan="${id}">${rank>curRank?'Таңдау':'Ауыстыру'} «${esc(p.name)}»</button>`}
+       ${id==='pro'&&!S.sub.trial_used&&cur==='free'?`<button class="link" id="p-trial">немесе 14 күн тегін</button>`:''}</div>`; }).join('')}</div>
+   <div class="grid g2" style="margin-top:20px">
+    <div class="panel"><h3>Сіздің жазылымыңыз</h3><p>Тариф: <b>${esc(S.sub.plan_name)}</b> · ${S.sub.status==='trial'?'сынақ мерзімі':S.sub.status==='cancelled'?'бас тартылған':'белсенді'}</p>
+      ${S.sub.expires_at?`<p class="hint">Жарамдылық мерзімі: ${new Date(S.sub.expires_at).toLocaleDateString('ru-RU')}</p>`:''}
+      <p style="margin-top:8px;color:var(--ink-2)">Осы айдағы болжамдар: <b class="num">${S.sub.forecast_used}</b>${S.sub.forecast_limit?' / '+S.sub.forecast_limit:' (лимитсіз)'}</p>
+      ${cur!=='free'?`<button class="btn ghost sm" id="p-cancel2" style="margin-top:14px">Жазылымнан бас тарту</button>`:''}</div>
+    <div class="panel"><h3>Төлемдер тарихы</h3>${b.payments.length?`<table><tbody>${b.payments.map(p=>`<tr><td>${esc(p.description)}<div class="hint">${esc(p.reference)} · ${esc(p.status==='demo'?'демо, есептен шығарусыз':p.status)}</div></td><td class="r num"><b>${nf(p.amount)} ₸</b></td></tr>`).join('')}</tbody></table>`:'<div class="hint">Әзірге төлемдер жоқ.</div>'}</div></div>`;
+  $$('#bill-seg button').forEach(x=>x.onclick=()=>{billing=x.dataset.b;pgPlans(el).then(()=>hydrateIcons(el));});
+  $$('[data-plan]').forEach(x=>x.onclick=()=>checkout(x.dataset.plan));
+  const t=$('#p-trial'); if(t) t.onclick=startTrial;
+  const c1=$('#p-cancel'),c2=$('#p-cancel2'); [c1,c2].forEach(c=>c&&(c.onclick=()=>openModal(`<h2>Жазылымнан бас тарту керек пе?</h2><p style="color:var(--ink-2)">«Бастау» тарифіне ораласыз: айына 5 болжам, AHP мен Монте-Карлосыз. Деректер сақталады.</p><div class="actions"><button class="btn ghost" onclick="closeModal()">Қалдыру</button><button class="btn" id="m-cancel">Бас тарту</button></div>`) || ($('#m-cancel').onclick=async()=>{ const r=await call('cancel_subscription'); closeModal(); await refreshSub(r.subscription); toast('Жазылымнан бас тартылды'); go('plans'); })));
+}
+function checkout(plan){
+  const p=S.plans[plan], amt=billing==='year'?p.price_year:p.price_month;
+  openModal(`<h2>«${esc(p.name)}» тарифі</h2><div class="price num" style="margin:8px 0">${nf(amt)} ₸<small>${billing==='year'?'жылына':'айына'}</small></div>
+   <p style="color:var(--ink-2)">Жазылым бірден іске қосылады. ${billing==='year'?'Жылдық төлем айлық төлемнен 20%-ға тиімдірек.':''}</p>
+   <div class="note warn" style="margin-top:14px">Демо-режим: карта деректері сұралмайды және ақша есептен шығарылмайды. Нақты төлемдер үшін PaymentGateway класында шлюзді (Kaspi Pay, CloudPayments) қосыңыз.</div>
+   <div class="actions"><button class="btn ghost" onclick="closeModal()">Бас тарту</button><button class="btn" id="m-pay">Іске қосу</button></div>`);
+  $('#m-pay').onclick=async()=>{ const r=await call('subscribe',plan,billing); closeModal(); if(!r.ok) return toast(r.error); await refreshSub(r.subscription); toast(`«${p.name}» тарифі іске қосылды`); go('plans'); };
+}
+
+/* ---- Жоба экономикасы ---- */
+function pgEcon(el){
+  const P=S.plans; const E=S.econ||(S.econ={users:2000,pro:4,ent:0.3,rep:3,churn:6,cac:60000,var_free:150,var_paid:2500,fixed:900000});
+  const f=[['users','Тіркелген пайдаланушылар','адам',100,20000,100],['pro','Олардың ішіндегі Pro үлесі','%',0,20,.5],['ent','«Агрохолдинг» үлесі','%',0,5,.1],['rep','Айына есеп сатып алады','%',0,15,.5],['churn','Айлық төлеушілер кетуі','%',1,15,.5],['cac','Төлеушіні тарту құны','₸',5000,150000,5000],['var_free','Бір тегін пайдаланушыға шығын','₸/ай',0,1000,50],['var_paid','Бір төлеушіге шығын','₸/ай',500,8000,100],['fixed','Тұрақты шығындар: команда, қолдау','₸/ай',200000,4000000,50000]];
+  el.innerHTML=`<div class="ph"><div><h1>Жоба экономикасы</h1><p>Жазылым моделі (SaaS): төлеуші пайдаланушылар үлесі қалай түсімге айналады. Бұл нарық болжамы емес, сіздің жорамалдарыңыз бойынша есеп.</p></div></div>
+  <div class="grid g-side"><div class="panel"><h3>Жорамалдар</h3>${f.map(([k,t,u,mn,mx,st])=>`<div class="slider"><div class="row"><label for="e-${k}"><span>${t}</span></label><output id="e-${k}-o" class="num">${nf(E[k],st<1?1:0)} ${u}</output></div><input type="range" id="e-${k}" min="${mn}" max="${mx}" step="${st}" value="${E[k]}"></div>`).join('')}</div>
+  <div id="e-out" class="stack"></div></div>`;
+  const draw=()=>{ const proN=E.users*E.pro/100, entN=E.users*E.ent/100, freeN=E.users-proN-entN, repN=freeN*E.rep/100;
+    const sub=proN*P.pro.price_month+entN*P.enterprise.price_month, rep=repN*S.report_price, mrr=sub+rep; const paying=proN+entN;
+    const arpu=paying? sub/paying:0, churn=E.churn/100, ltv=arpu/churn, ratio=ltv/E.cac, payback=arpu>0?E.cac/arpu:0;
+    const costs=freeN*E.var_free+paying*E.var_paid+E.fixed, profit=mrr-costs;
+    const contribPerUser = (sub+rep)/E.users - ((freeN*E.var_free+paying*E.var_paid)/E.users); const be=contribPerUser>0? E.fixed/contribPerUser:Infinity;
+    const parts=[['Pro жазылымдары',proN*P.pro.price_month,'var(--brand-2)'],['«Агрохолдинг» жазылымдары',entN*P.enterprise.price_month,'var(--sky)'],['Бір реттік есептер',rep,'var(--gold-fill)']];
+    $('#e-out').innerHTML=`<div class="panel"><h3>Айлық түсім</h3><div class="range-hero"><div class="main num">${moneyShort(mrr)}</div><div class="side"><div>Жылдық түсім: <b class="num">${moneyShort(mrr*12)}</b></div><div>Төлеушілер: <b class="num">${nf(paying)}</b> / ${nf(E.users)}</div></div></div>
+     <div class="stackbar" style="height:14px;margin-top:12px">${parts.map(p=>`<i style="width:${p[1]/(mrr||1)*100}%;background:${p[2]}"></i>`).join('')}</div>
+     <div class="legend" style="margin-top:10px">${parts.map(p=>`<span><i style="background:${p[2]}"></i>${p[0]} — ${moneyShort(p[1])}</span>`).join('')}</div></div>
+     <div class="panel"><h3>Юнит-экономика</h3><div class="tiles" style="border-top:0;margin-top:0"><div><div class="t">Төлеушінің орташа чегі</div><div class="n num">${money(arpu)}</div></div><div><div class="t">Клиент құндылығы (LTV)</div><div class="n num">${moneyShort(ltv)}</div></div><div><div class="t">LTV / тарту құны</div><div class="n num" style="color:${ratio>=3?'var(--ok)':ratio<1?'var(--bad)':'inherit'}">${nf(ratio,1)}×</div></div><div><div class="t">Клиенттің өтелуі</div><div class="n num">${nf(payback,1)} ай</div></div></div>
+      <div class="divider"></div><div class="tiles" style="border-top:0;margin-top:0"><div><div class="t">Айлық шығындар</div><div class="n num">${moneyShort(costs)}</div></div><div><div class="t">Айлық пайда</div><div class="n num" style="color:${profit<0?'var(--bad)':'var(--ok)'}">${moneyShort(profit)}</div></div><div><div class="t">Шығынсыздық нүктесі</div><div class="n num">${isFinite(be)?nf(be)+' пайд.':'қол жетпейді'}</div></div><div></div></div></div>
+     <div class="note">SaaS үшін бағдар: LTV/CAC 3×-тен бастап және клиенттің өтелуі 12 айға дейін. Төлеушілердің нақты үлесі нишаға байланысты — оларды пилоттық шаруашылықтарда тексеріңіз.</div>
+     <div class="panel"><h3>Түсім қайдан түседі</h3><ul class="explain"><li><b>Жазылым</b> — негізгі ағын: фермерге арналған Pro және бірнеше шаруашылығы бар компанияларға арналған «Агрохолдинг».</li><li><b>Бір реттік есептер</b> — ${nf(S.report_price)} ₸ әлі тегін тарифте отырғандар үшін. Бұл сонымен қатар жазылымға көпір.</li><li><b>Интеграциялар және API</b> — «Агрохолдинг» тарифіне кіреді; 1С және ERP-ге қосылуды бөлек сатуға болады.</li><li><b>Шаруашылықтармен пилоттар</b> — нақты өнімділік тарихын жинау модель дәлдігін және өнімнің құндылығын арттырады.</li></ul></div>`; };
+  draw();
+  f.forEach(([k,,u,,,st])=>$('#e-'+k).oninput=e=>{ E[k]=+e.target.value; $('#e-'+k+'-o').textContent=nf(E[k],st<1?1:0)+' '+u; draw(); hydrateIcons(el); });
+}
+
+/* =====================================================================
+   6. КІРУ, ТАҚЫРЫП, ІСКЕ ҚОСУ
+   ===================================================================== */
+function artRows(){
+  let s=''; for(let i=0;i<30;i++){ const x=-200+i*38; const c=i%7===3?'#D9A93A':'#E8F0E4'; s+=`<path d="M${400+(x-400)*.15} 0 C ${400+(x-400)*.6} 300, ${400+(x-400)*1.2} 600, ${400+(x-400)*2.2} 900" stroke="${c}" stroke-opacity="${i%7===3?.55:.12}" stroke-width="${i%7===3?3:1.5}" fill="none"/>`; }
+  $('#art-rows').innerHTML=s;
+}
+
+/* ---- Құралсыз топырақ: далалық тесттер ---- */
+function soilOptGroup(name,opts,val){
+  return `<div class="opt-group">${opts.map(o=>`<div class="opt ${String(val)===String(o.v)?'on':''}" data-name="${name}" data-v="${o.v}">${o.t}</div>`).join('')}</div>`;
+}
+async function pgSoil(el){
+  if(!S.soil.step&&S.soil.step!==0) S.soil={step:0,answers:{}};
+  el.innerHTML=`<div class="ph"><div><h1>Құралсыз топырақ талдауы</h1><p>Ылғалдылықты, құнарлылықты және қышқылдықты қолда бар құралдармен анықтаңыз — болжам мен тыңайтқыш мөлшері үшін жеткілікті дәлдікпен. 3 қадам, алқапта ~15 минут.</p></div></div>
+  <div class="panel" style="padding:18px">
+    <div class="steps" id="soil-steps"><i class="on"></i><i></i><i></i></div>
+    <div id="soil-body"></div>
+    <div class="row" style="margin-top:14px;justify-content:space-between">
+      <button class="btn ghost" id="soil-back" style="visibility:hidden">← Артқа</button>
+      <button class="btn" id="soil-next">Әрі қарай →</button>
+    </div>
+  </div>
+  <div class="panel" style="padding:18px;margin-top:16px"><div class="row"><h3 style="font-size:15px">Өлшем журналы</h3><span class="hint">соңғы 10</span></div><div id="soil-journal"></div></div>`;
+  soilRenderStep(); soilJournal();
+}
+function soilCollect(){
+  const a=S.soil.answers,g=id=>{const n=$('#'+id);return n?n.value:''};
+  if($('#sf-wet'))a.wet=g('sf-wet'); if($('#sf-dry'))a.dry=g('sf-dry');
+  if($('#sf-worms'))a.worms=g('sf-worms'); if($('#sf-strip'))a.strip=g('sf-strip'); if($('#sf-field'))a.field_id=g('sf-field');
+}
+function soilRenderStep(){
+  const a=S.soil.answers,stp=S.soil.step,b=$('#soil-body');
+  $$('#soil-steps i').forEach((s,i)=>s.classList.toggle('on',i<=stp));
+  $('#soil-back').style.visibility=stp===0?'hidden':'visible';
+  $('#soil-next').textContent=stp===2?'Есептеу':'Әрі қарай →';
+  let htm='';
+  if(stp===0){
+    htm=`<p class="note">Тереңдігі 10–15 см жерден (беткі қыртыстың астынан) бір уыс топырақ алып, үш сұраққа жауап беріңіз.</p>
+    <label style="display:block;font-size:13px;font-weight:600;margin:8px 0 2px">1. Сипап сезгендегі топырақ</label>`+
+    soilOptGroup('touch',[{v:'0',t:'Құрғақ, үгілгіш'},{v:'1',t:'Салқын, сәл тығыздалады'},{v:'2',t:'Ылғалды, қол дымқыл болады'}],a.touch)+
+    `<label style="display:block;font-size:13px;font-weight:600;margin:8px 0 2px">2. Шар жасау (қатты қысыңыз)</label>`+
+    soilOptGroup('ball',[{v:'0',t:'Шарға айналмайды'},{v:'1',t:'Шарға айналады, бірақ ыдырайды'},{v:'2',t:'Шар сақталады, шұбатпа сынады'},{v:'3',t:'Шұбатпа майысады, саусақ ізі қалады'}],a.ball)+
+    `<label style="display:block;font-size:13px;font-weight:600;margin:8px 0 2px">3. Құрғақ қағаздағы із 2 минуттан кейін</label>`+
+    soilOptGroup('trace',[{v:'0',t:'Із дерлік қалмайды'},{v:'1',t:'Жеңіл дымқыл дақ'},{v:'2',t:'Айқын ылғалды дақ'}],a.trace)+
+    `<label style="display:block;font-size:13px;font-weight:600;margin:8px 0 2px">Текстура (сол шар бойынша)</label>`+
+    soilOptGroup('texture',[{v:'sand',t:'Жеңіл, құмды — үгіледі'},{v:'loam',t:'Орташа, құмдауыт — жыртылады'},{v:'clay',t:'Ауыр, сазды — майысады'}],a.texture||'loam')+
+    `<div class="divider" style="margin:14px 0"></div>
+    <label style="display:block;font-size:13px;font-weight:600;margin:8px 0 2px">Асүй таразысымен нақтылау (міндетті емес, ±3–4%)</label>
+    <div class="grid g2">
+      <div class="field"><label for="sf-wet">Дымқыл топырақ, г</label><input class="input" id="sf-wet" type="number" value="${a.wet||''}" placeholder="мыс. 135"></div>
+      <div class="field"><label for="sf-dry">Пеште 2 сағ кептіргеннен кейін (105°C), г</label><input class="input" id="sf-dry" type="number" value="${a.dry||''}" placeholder="мыс. 110"></div>
+    </div>
+    <p class="hint">Ылғалдылық = (массаның жоғалуы ÷ құрғақ масса) × 100%. Зертханалар осылай жұмыс істейді — арзан құралдай дәлдік.</p>`;
+  } else if(stp===1){
+    htm=`<p class="note">Құнарлылық тесті: тереңдігі ~20 см жерден күрек топырақ қазыңыз, көктемде өңдеуге дейін қазған дұрыс.</p>
+    <div class="field" style="max-width:220px"><label for="sf-worms">1. Күрек топырақта қанша жауын құрты бар?</label><input class="input" id="sf-worms" type="number" min="0" max="12" value="${a.worms===undefined?'':a.worms}" placeholder="5 және одан көп — тамаша"></div>
+    <label style="display:block;font-size:13px;font-weight:600;margin:10px 0 2px">2. Нөсерден кейін су қаншалықты тез сіңеді</label>`+
+    soilOptGroup('infiltration',[{v:'fast',t:'&lt; 30 мин — борпылдақ'},{v:'mid',t:'30–120 мин — қалыпты'},{v:'slow',t:'&gt; 2 сағ — тығыздалған'}],a.infiltration||'mid')+
+    `<label style="display:block;font-size:13px;font-weight:600;margin:8px 0 2px">3. Жоғарғы қабаттың түсі (10 см)</label>`+
+    soilOptGroup('color',[{v:'dark',t:'Қою, қараға жақын'},{v:'mid',t:'Қою сұр, қоңыр'},{v:'light',t:'Ашық, қоңырқай'}],a.color||'mid')+
+    `<label style="display:block;font-size:13px;font-weight:600;margin:8px 0 2px">4. Иіс</label>`+
+    soilOptGroup('smell',[{v:'fresh',t:'Таза, «жаңбырдан кейінгідей»'},{v:'weak',t:'Әлсіз, бейтарап'},{v:'sour',t:'Қышқыл, сасық'}],a.smell||'weak')+
+    `<label style="display:block;font-size:13px;font-weight:600;margin:8px 0 2px">5. Қандай арамшөптер басым</label>`+
+    soilOptGroup('weeds',[{v:'soft',t:'Жұмсақ сабақтылар: жұлдызшөп, қырықбуын'},{v:'mid',t:'Әртүрлі, орташа'},{v:'bad',t:'Бидайық, жусан, шырмауық'}],a.weeds||'mid');
+  } else {
+    htm=`<p class="note">Шамамен қышқылдық — және нәтиже байланыстырылатын алқап (оның дақылына азот мөлшерін есептеу үшін).</p>
+    <div class="field" style="max-width:320px"><label for="sf-field">Алқап</label><select class="input" id="sf-field"><option value="">— байланыстырмау —</option>${S.fields.map(f=>`<option value="${f.id}" ${String(a.field_id)===String(f.id)?'selected':''}>${esc(f.name)} · ${esc(f.crop_name||'')}</option>`).join('')}</select></div>
+    <label style="display:block;font-size:13px;font-weight:600;margin:10px 0 2px">1. Асханалық сірке суына реакция (9%)</label>
+    <p class="hint">Шай қасық топырақ + бірнеше тамшы сірке суы.</p>`+
+    soilOptGroup('vinegar',[{v:'none',t:'Көбіктенбейді — топырақ қышқыл, pH төмен: ~6.7'},{v:'weak',t:'Әлсіз көбіктену — бейтарапқа жақын (~7.2)'},{v:'strong',t:'Күшті көбіктену — сілтілі, pH жоғары: ~7.6'}],a.vinegar||'none')+
+    `<label style="display:block;font-size:13px;font-weight:600;margin:8px 0 2px">2. Лакмус жолағымен нақтылау (міндетті емес)</label>
+    <div class="field" style="max-width:220px"><input class="input" id="sf-strip" type="number" step="0.1" min="4" max="9" value="${a.strip||''}" placeholder="жолақ шкаласы бойынша, мыс. 6.2"></div>
+    <p class="hint">Топыраққа/аквариумға арналған жолақтар бақша дүкендерінде бар (~500–1000 ₸). Сірке суы тесті — тегін.</p>`;
+  }
+  b.innerHTML=htm;
+  $$('.opt',b).forEach(o=>o.onclick=()=>{S.soil.answers[o.dataset.name]=o.dataset.v;$$('.opt[data-name="'+o.dataset.name+'"]',b).forEach(x=>x.classList.toggle('on',x===o));});
+  $('#soil-back').onclick=()=>{soilCollect();S.soil.step=Math.max(0,S.soil.step-1);soilRenderStep();};
+  $('#soil-next').onclick=()=>{soilCollect();if(S.soil.step<2){S.soil.step++;soilRenderStep();}else soilRun();};
+}
+async function soilRun(){
+  soilCollect();
+  const a=Object.assign({},S.soil.answers);
+  for(const [k,v] of [['texture','loam'],['infiltration','mid'],['color','mid'],['smell','weak'],['weeds','mid'],['vinegar','none']]) a[k]=a[k]||v;
+  a.scales_wet=a.wet; a.scales_dry=a.dry; a.infil=a.infiltration; a.ph_strip=a.strip;
+  const r=await call('soil_assess',a);
+  if(!r.ok){ if(locked(r))return; toast(r.error||'Есептеу қатесі'); return; }
+  soilResult(r); soilJournal();
+}
+function soilResult(d){
+  const m=d.moisture,f=d.fertility;
+  const lvl=f.level==='жоғары'?'good':f.level==='орташа'?'warn':'bad';
+  const srcTxt={feel:'сипап сезу және шар бойынша',scales:'асүй таразысы бойынша','feel+scales':'орташа: тест + таразы'}[m.src]||m.src;
+  $('#soil-body').innerHTML=`
+   <div class="tiles">
+     <div><div class="t">Ылғалдылық (${srcTxt})</div><div class="n num">${m.est}%</div><div class="hint">ауқым ${m.lo}–${m.hi}%</div></div>
+     <div><div class="t">Құнарлылық</div><div class="n num">${f.score}<span class="hint">/100</span></div><div class="hint"><b class="${lvl}">${f.level}</b></div></div>
+     <div><div class="t">Қышқылдық pH</div><div class="n num">${d.ph&&d.ph.est!==null&&d.ph.est!==undefined?d.ph.est:'—'}</div><div class="hint">${d.ph&&d.ph.est!=null?esc(d.ph.src||'тесттер бойынша'):'алқап картасындағы pH қолданылды ('+(d.ph&&d.ph.used!=null?d.ph.used:'—')+')'}</div></div>
+     <div><div class="t">Азот мөлшері N</div><div class="n num">${d.n_dose===null||d.n_dose===undefined?'—':d.n_dose+' кг/га'}</div><div class="hint">${d.pred_yield?'күт. өнім ~'+d.pred_yield+' т/га':''}</div></div>
+   </div>
+   <div class="explain" style="margin-top:12px">${(d.explain||[]).map(e=>'<p>'+esc(e)+'</p>').join('')}</div>
+   <div class="row" style="margin-top:14px;justify-content:flex-start;gap:10px">
+     <button class="btn" id="soil-apply">Болжамға қолдану</button>
+     <button class="btn ghost" id="soil-again">Жаңа өлшем</button>
+   </div>`;
+  $$('#soil-steps i').forEach(s=>s.classList.add('on'));
+  $('#soil-back').style.visibility='hidden'; $('#soil-next').textContent='Дайын';
+  $('#soil-next').onclick=()=>{};
+  $('#soil-again').onclick=()=>{S.soil={step:0,answers:{}};soilRenderStep();};
+  $('#soil-apply').onclick=()=>{
+    if(!S.fc)S.fc=fcDefaults();
+    S.fc.moisture=m.est; S.fc.fert=Math.min(150,Math.round((d.n_dose||0)/5)*5); if(d.ph&&d.ph.est!=null)S.fc.ph=d.ph.est;
+    go('forecast'); toast('Мәндер болжам формасына енгізілді');
+  };
+}
+async function soilJournal(){
+  const w=$('#soil-journal'); if(!w)return;
+  const r=await call('get_soil_tests',{});
+  if(!r.ok){w.innerHTML='<p class="hint">Журналды көру үшін кіріңіз.</p>';return}
+  if(!r.rows||!r.rows.length){w.innerHTML='<p class="hint">Әзірге өлшемдер жоқ — жоғарыдағы тесттен өтіңіз.</p>';return}
+  w.innerHTML=`<table><thead><tr><th>Күні</th><th>Алқап</th><th class="r">Ылғалдылық</th><th class="r">Құнарлылық</th><th class="r">pH</th><th class="r">N, кг/га</th></tr></thead><tbody>${
+    r.rows.map(t=>`<tr><td>${esc(t.date||'')}</td><td>${esc(t.field_name||'—')}</td><td class="r num">${t.moisture_est}% <span class="hint">(${t.moisture_lo}–${t.moisture_hi})</span></td><td class="r num">${t.fertility_score} <span class="hint">${esc(t.fertility_level||'')}</span></td><td class="r num">${t.ph_est||'—'}</td><td class="r num">${t.n_dose??'—'}</td></tr>`).join('')}</tbody></table>`;
+}
+
+/* ---- Суару: су балансы ---- */
+function chartWaterBalance(daily,thr,taw){
+  const c=$('#irr-chart'); if(!c)return;
+  const W=c.clientWidth-40||620,H=180,max=Math.max(taw*1.05,thr*1.15,...daily.map(d=>d.water));
+  const x=i=>20+i*(W-40)/13,y=v=>H-16-(v/max)*(H-34);
+  let g='';
+  for(let v=0;v<=max;v+=Math.max(5,Math.round(max/4/5)*5)){const yy=y(v);g+=`<line x1="20" y1="${yy}" x2="${W-20}" y2="${yy}" stroke="var(--line)" stroke-dasharray="3 4"/><text x="2" y="${yy+4}" font-size="9" fill="var(--mut)">${Math.round(v)}</text>`}
+  g+=`<line x1="20" y1="${y(thr)}" x2="${W-20}" y2="${y(thr)}" stroke="var(--red)" stroke-dasharray="6 4"/><text x="${W-92}" y="${y(thr)-5}" font-size="9" fill="var(--red)">суару шегі ${thr} мм</text>`;
+  const pts=daily.map((d,i)=>`${x(i).toFixed(1)},${y(d.water).toFixed(1)}`).join(' ');
+  c.innerHTML=`<svg width="100%" height="${H}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${g}
+   <polygon points="20,${H-16} ${pts} ${x(13).toFixed(1)},${H-16}" fill="rgba(47,107,255,.14)"/>
+   <polyline points="${pts}" fill="none" stroke="var(--brand-2)" stroke-width="2"/>
+   ${daily.map((d,i)=>`<circle cx="${x(i)}" cy="${y(d.water)}" r="2.6" fill="var(--brand-2)"/>`).join('')}
+   <text x="${W/2-14}" y="${H-2}" font-size="9" fill="var(--mut)">күн</text></svg>`;
+}
+async function pgIrrigation(el){
+  const f0=S.fields[0]||{};
+  el.innerHTML=`<div class="ph"><div><h1>Суару жоспары</h1><p>Алқаптың 14 күндік су балансы: стресске жол бермеу үшін қашан және қанша суару керек. 1 мм = 10 м³/га.</p></div></div>
+  <div class="panel" style="padding:18px">
+    <div class="grid g3">
+      <div class="field"><label for="irr-field">Алқап</label><select class="input" id="irr-field">${S.fields.map(f=>`<option value="${f.id}">${esc(f.name)} · ${esc(f.crop_name||'')}</option>`).join('')}</select></div>
+      <div class="field"><label for="irr-phase">Даму кезеңі</label><select class="input" id="irr-phase"><option value="0.1">Көктеу (0–15%)</option><option value="0.4" selected>Белсенді өсу (15–60%)</option><option value="0.75">Гүлдеу (60–85%)</option><option value="0.95">Пісу (85–100%)</option></select></div>
+      <div class="field"><label for="irr-tavg">Орташа температура, °C</label><input class="input" id="irr-tavg" type="number" value="24"></div>
+    </div>
+    <div class="grid g3" style="margin-top:4px">
+      <div class="field"><label for="irr-moist">Қазіргі ылғалдылық, %</label><input class="input" id="irr-moist" type="number" step="0.5" value="${f0.current_moisture??20}"></div>
+      <div class="field"><label for="irr-texture">Топырақ текстурасы</label><select class="input" id="irr-texture"><option value="loam" selected>Орташа (құмдауыт)</option><option value="sand">Жеңіл (құм)</option><option value="clay">Ауыр (саз)</option></select></div>
+      <div></div>
+    </div>
+    <label style="display:block;font-size:13px;font-weight:600;margin:14px 0 6px">Күн сайынғы жауын-шашын, мм</label>
+    <div class="rain-grid" id="irr-rain">${Array.from({length:14},(_,i)=>`<div><div class="hint" style="text-align:center">К${i+1}</div><input class="input rain-in" type="number" min="0" step="0.1" value="0"></div>`).join('')}</div>
+    <div class="row" style="margin-top:12px;justify-content:flex-start;gap:10px">
+      <button class="btn ghost sm" id="irr-weather" type="button">Интернеттегі болжаммен толтыру</button>
+      <span class="hint" id="irr-weather-msg"></span>
+    </div>
+    <div class="row" style="margin-top:16px;justify-content:flex-start"><button class="btn" id="irr-run">Суару жоспарын есептеу</button></div>
+  </div>
+  <div id="irr-result"></div>`;
+  $('#irr-field').onchange=()=>{const f=S.fields.find(x=>String(x.id)===$('#irr-field').value);if(f)$('#irr-moist').value=f.current_moisture;};
+  $('#irr-weather').onclick=async()=>{
+    const msg=$('#irr-weather-msg'); msg.textContent='Болжам жүктелуде…';
+    const r=await call('weather_forecast',{});
+    if(r.ok&&r.rain){$$('.rain-in').forEach((inp,i)=>{inp.value=r.rain[i]??0});msg.textContent='Болжам енгізілді'+(r.source?' · '+esc(r.source):'');}
+    else msg.textContent='Жүктеу мүмкін болмады (демо-режимде қолжетімсіз) — ауа райы болжамы бойынша қолмен енгізіңіз';
+  };
+  $('#irr-run').onclick=async()=>{
+    const rain=$$('.rain-in').map(i=>+i.value||0);
+    const params={field_id:+$('#irr-field').value,moisture:+$('#irr-moist').value,texture:$('#irr-texture').value,phase:+$('#irr-phase').value,tavg:+$('#irr-tavg').value,rain};
+    const r=await call('irrigation_plan',params);
+    if(!r.ok){ if(locked(r))return; toast(r.error||'Есептеу қатесі'); return; }
+    const d=r;
+    $('#irr-result').innerHTML=`<div class="panel" style="padding:18px;margin-top:16px">
+      <div class="row"><h3 style="font-size:15px">Су балансы, 14 күн</h3><span class="chip ${d.irrigate_now?'pro':'ok'}">${d.irrigate_now?'Қазір суару қажет':'Қазір суару қажет емес'}</span></div>
+      <div class="tiles" style="grid-template-columns:repeat(4,1fr)">
+        <div><div class="t">Ылғал қоры</div><div class="n num">${d.storage} мм</div><div class="hint">30 см қабат</div></div>
+        <div><div class="t">Сарқылу</div><div class="n num">${d.depletion_pct}%</div><div class="hint">толық сыйымдылықтан</div></div>
+        <div><div class="t">Суару шегі</div><div class="n num">${d.threshold} мм</div><div class="hint">55% ШДС-тен</div></div>
+        <div><div class="t">Булану ETc</div><div class="n num">${d.etc} мм/күн</div><div class="hint">коэф. ${d.kc}</div></div>
+      </div>
+      <div id="irr-chart" style="margin-top:14px"></div>
+      ${d.events.length?`<table style="margin-top:12px"><thead><tr><th>Күн</th><th class="r">Мөлшер</th><th>Түсініктеме</th></tr></thead><tbody>${d.events.map(e=>`<tr><td>Күн ${e.day}</td><td class="r num"><b>${nf(e.dose_m3)}</b> м³/га <span class="hint">(${e.dose_mm} мм)</span></td><td class="hint">қолжетімді ылғалдың 90%-на дейін суару</td></tr>`).join('')}</tbody></table>`:'<p class="note" style="margin-top:12px">14 күнде суару қажет болмайды — жауын-шашынды ескергенде ылғал қоры жеткілікті.</p>'.replace('ылғады','ылғалы')}
+      <div class="explain" style="margin-top:10px">${(d.advice||[]).map(x=>'<p>'+esc(x)+'</p>').join('')}</div>
+      <p class="hint" style="margin-top:8px">ШДС ${d.fc}% / СН ${d.wp}%. Суарулар жиыны: ${nf(d.events.reduce((s,e)=>s+(e.dose_m3||0),0))} м³/га.</p>
+    </div>`;
+    chartWaterBalance(d.daily.map(x=>({day:x.day,water:x.storage})),d.threshold,d.taw);
+  };
+}
+
+/* ---- Егіс айналымы ---- */
+async function pgRotation(el){
+  el.innerHTML=`<div class="ph"><div><h1>Егіс айналымы</h1><p>Ағымдағы дақылдан кейін алқапқа қай дақылдарды себу жақсы: тұқымдастар, алдыңғы дақылдар және топырақтың жарамдылығы.</p></div></div>
+  <div class="panel" style="padding:18px">
+    <div class="grid g2">
+      <div class="field"><label for="rot-field">Алқап</label><select class="input" id="rot-field">${S.fields.map(f=>`<option value="${f.id}">${esc(f.name)} · қазір: ${esc(f.crop_name||'')}</option>`).join('')}</select></div>
+      <div class="field"><label for="rot-prev">Алдыңғы дақыл (бұрын не өскен)</label><select class="input" id="rot-prev"><option value="">— алқап деректеріндегідей —</option>${S.crops.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div>
+    </div>
+    <p class="hint" style="margin-top:10px">Егер алдыңғы дақыл деректен өзгеше болса — оны көрсетіңіз, ұсыныстар қайта есептеледі және сақталады.</p>
+    <div class="row" style="margin-top:14px;justify-content:flex-start"><button class="btn" id="rot-run">Дақылдарды таңдау</button></div>
+  </div>
+  <div id="rot-result"></div>`;
+  const sync=()=>{const f=S.fields.find(x=>String(x.id)===$('#rot-field').value);if(f&&f.prev_crop_id)$('#rot-prev').value=f.prev_crop_id;};
+  $('#rot-field').onchange=sync; sync();
+  $('#rot-run').onclick=async()=>{
+    const field_id=+$('#rot-field').value;
+    const prev=$('#rot-prev').value;
+    if(prev){const r=await call('set_prev_crop',field_id,+prev);if(!r.ok){toast(r.error||'Қате');return} const f=S.fields.find(x=>x.id===field_id);if(f){f.prev_crop_id=+prev;const c=S.crops.find(x=>x.id===+prev);f.prev_crop_name=c?c.name:null;}}
+    const res=await call('rotation_advice',field_id);
+    if(!res.ok){toast(res.error||'Қате');return}
+    const best=res.rows.length?Math.max(...res.rows.map(r=>r.pred_yield||0)):0;
+    $('#rot-result').innerHTML=`<div class="panel" style="padding:8px;margin-top:16px">
+      <div class="row"><h3 style="font-size:15px">«${esc(res.field||'')}» алқабына ұсыныстар</h3><span class="hint">алдыңғы дақыл: ${esc((res.prev&&res.prev.name)||'—')}</span></div>
+      <table><thead><tr><th>Дақыл</th><th class="r" style="width:170px">Баға</th><th class="r">Өнім, т/га</th><th class="r">Пайда, ₸/га</th><th>Себебі</th></tr></thead><tbody>${
+      res.rows.map(r=>`<tr><td><b>${esc(r.name)}</b></td>
+        <td class="r"><div class="score-bar"><div class="fill ${r.score>=70?'good':r.score>=45?'warn':'bad'}" style="width:${r.score}%"></div><b>${r.score}</b></div></td>
+        <td class="r num">${r.pred_yield!=null?nf(r.pred_yield,1):'—'}</td>
+        <td class="r num">${r.profit_ha!=null?nf(r.profit_ha):'—'}</td>
+        <td class="hint">${r.reasons&&r.reasons.length?r.reasons.map(esc).join('; '):'дақыл тобының ауысуы — аурулар арасындағы үзіліс'}${r.n_credit?' · <b class="good">+'+r.n_credit+' кг/га N</b>':''}</td></tr>`).join('')}</tbody></table>
+      ${best?`<p class="hint" style="margin-top:8px">Өнімділік болжамы — алқап параметрлері (ылғалдылық, температура, pH) бойынша модельден.</p>`:''}</div>`;
+  };
+}
+
+function applyTheme(t){ document.documentElement.dataset.theme=t; try{localStorage.setItem('agro-theme',t)}catch(e){} $('#theme').innerHTML=icon(t==='dark'?'sun':'moon'); }
+let registerMode=false;
+function setMode(reg){ registerMode=reg; $('#reg-name-wrap').classList.toggle('hidden',!reg); $('#reg-pass2-wrap').classList.toggle('hidden',!reg); $('#pass-rule').classList.toggle('hidden',!reg); $('#l-pass2').value=''; $('#l-btn').textContent=reg?'Аккаунт жасау':'Кіру'; $('#l-toggle').textContent=reg?'Кіру':'Тіркелу'; $('#l-toggle-text').textContent=reg?'Аккаунтыңыз бар ма?':'Аккаунтыңыз жоқ па?'; if(reg){ $('#l-email').value=''; $('#l-pass').value=''; $('#l-name').focus(); } $('#l-err').textContent=''; }
+async function enterApp(user){
+  S.user=user; const b=await call('bootstrap'); S.sub=b.subscription; S.plans=b.plans; S.model=b.model; S.report_price=b.report_price;
+  [S.fields,S.crops]=await Promise.all([call('get_fields'),call('get_crops')]);
+  $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
+  $('#u-name').textContent=user.name; $('#u-mail').textContent=user.email; $('#u-av').textContent=user.name[0].toUpperCase();
+  renderTopbar(); go('dashboard');
+}
+$('#login-form').addEventListener('submit',async e=>{ e.preventDefault(); if(registerMode&&$('#l-pass').value!==$('#l-pass2').value){ $('#l-err').textContent='Құпиясөздер сәйкес емес'; return; } const btn=$('#l-btn'); btn.disabled=true; $('#l-err').textContent='';
+  const r=registerMode? await call('register',$('#l-name').value,$('#l-email').value,$('#l-pass').value) : await call('login',$('#l-email').value,$('#l-pass').value);
+  btn.disabled=false; if(!r.ok){ $('#l-err').textContent=r.error; return; } resetSelections(); enterApp(r.user); });
+function showUser(u){ S.user=u; $('#u-name').textContent=u.name; $('#u-mail').textContent=u.email; $('#u-av').textContent=u.name[0].toUpperCase(); }
+$('#profile').onclick=()=>{
+  openModal(`<h2>Жеке профиль</h2><div class="form2"><div class="field"><label for="pf-name">Аты-жөні</label><input class="input" id="pf-name" value="${esc(S.user.name)}"></div><div class="field"><label for="pf-email">Электрондық пошта</label><input class="input" id="pf-email" value="${esc(S.user.email)}"></div></div>
+  <button class="btn sm" id="pf-save" style="margin-top:12px">Профильді сақтау</button><div class="divider"></div><h3 style="margin-bottom:10px">Құпиясөзді өзгерту</h3>
+  <div class="field"><label for="pw-old">Ағымдағы құпиясөз</label><input class="input" id="pw-old" type="password"></div><div class="form2" style="margin-top:10px"><div class="field"><label for="pw-new">Жаңа құпиясөз</label><input class="input" id="pw-new" type="password"></div><div class="field"><label for="pw-rep">Қайталаңыз</label><input class="input" id="pw-rep" type="password"></div></div>
+  <div class="actions"><button class="btn ghost" onclick="closeModal()">Жабу</button><button class="btn" id="pw-save">Құпиясөзді өзгерту</button></div>`);
+  $('#pf-save').onclick=async()=>{ const r=await call('update_profile',$('#pf-name').value,$('#pf-email').value); if(!r.ok) return toast(r.error); showUser(r.user); toast('Профиль сақталды'); };
+  $('#pw-save').onclick=async()=>{ if($('#pw-new').value!==$('#pw-rep').value) return toast('Құпиясөздер сәйкес емес'); const r=await call('change_password',$('#pw-old').value,$('#pw-new').value); if(!r.ok) return toast(r.error); closeModal(); toast('Құпиясөз өзгертілді'); };
+};
+$('#l-toggle').onclick=()=>setMode(!registerMode);
+$('#logout').onclick=async()=>{ await call('logout'); clearInterval(S.timer); $('#app').classList.add('hidden'); $('#login').classList.remove('hidden'); setMode(false); $('#l-email').value='admin@agro.kz'; $('#l-pass').value='admin123'; };
+$('#theme').onclick=()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+{ const d=new Date(), w=['Жексенбі','Дүйсенбі','Сейсенбі','Сәрсенбі','Бейсенбі','Жұма','Сенбі'], m=['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан']; $('#today').textContent=`${w[d.getDay()]}, ${d.getDate()} ${m[d.getMonth()]} ${d.getFullYear()} ж.`; }
+$('#logo-mark').innerHTML=MARK; $('#logo-mark2').innerHTML=MARK; $$('[data-i]').forEach(e=>e.innerHTML=icon(e.dataset.i)); artRows();
+let savedTheme=null; try{ savedTheme=localStorage.getItem('agro-theme'); }catch(e){}
+applyTheme(savedTheme || (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+
+function boot(){ /* backend қосылған немесе демо-режим */ }
+if(window.qt && qt.webChannelTransport){
+  const sc=document.createElement('script'); sc.src='qrc:///qtwebchannel/qwebchannel.js';
+  sc.onload=()=>new QWebChannel(qt.webChannelTransport, ch=>{ backend=ch.objects.backend; });
+  document.head.append(sc);
+}
+
+/* ---- Автотест: файлды #selftest арқылы ашып, консольді қараңыз ---- */
+if(location.hash==='#selftest'){(async()=>{
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  const log=(...a)=>console.log('[SELFTEST]',...a);
+  try{
+    log('start');
+    let L=await call('login','admin@agro.kz','admin123');
+    if(!L.ok) throw new Error('login: '+L.error);
+    await enterApp(L.user);
+    await call('subscribe','pro','month'); await refreshSub();
+    log('login+pro ok');
+    for(const p of ['dashboard','forecast','select','soil','irrigation','rotation','risk','fields','crops','map','plans','econ']){ go(p); await sleep(80); }
+    log('pages ok');
+    go('soil'); await sleep(60);
+    $$('.opt[data-name="touch"]')[1].click(); $$('.opt[data-name="ball"]')[2].click(); $$('.opt[data-name="trace"]')[1].click();
+    $('#sf-wet').value='135'; $('#sf-dry').value='110'; $('#soil-next').click(); await sleep(40);
+    $('#sf-worms').value='5'; $$('.opt[data-name="infiltration"]')[1].click(); $$('.opt[data-name="color"]')[0].click(); $$('.opt[data-name="smell"]')[0].click(); $$('.opt[data-name="weeds"]')[0].click();
+    $('#soil-next').click(); await sleep(40);
+    $('#sf-field').value='1'; $$('.opt[data-name="vinegar"]')[0].click(); $('#soil-next').click(); await sleep(400);
+    if(!$('#soil-body').innerHTML.includes('Ылғалдылық')) throw new Error('soil wizard UI: нәтиже жоқ');
+    log('soil wizard UI ok');
+    go('irrigation'); await sleep(60); $('#irr-moist').value='14'; $('#irr-run').click(); await sleep(400);
+    if(!$('#irr-result').innerHTML.includes('Су балансы')) throw new Error('irrigation UI: нәтиже жоқ');
+    log('irrigation UI ok');
+    go('rotation'); await sleep(60); $('#rot-run').click(); await sleep(400);
+    if(!$('#rot-result').innerHTML.includes('score-bar')) throw new Error('rotation UI: кесте жоқ');
+    log('rotation UI ok');
+    const sa=await call('soil_assess',{touch:'1',ball:'2',trace:'1',texture:'loam',worms:'4',infil:'mid',color:'dark',smell:'fresh',weeds:'soft',vinegar:'none',field_id:1});
+    if(!sa.ok) throw new Error('soil_assess: '+(sa.error||JSON.stringify(sa)));
+    log('soil_assess', JSON.stringify(sa.moisture), 'fert', sa.fertility.score, 'ph', sa.ph&&sa.ph.est, 'N', sa.n_dose);
+    const st=await call('get_soil_tests',{});
+    log('soil_tests rows', st.rows?st.rows.length:0);
+    const ip=await call('irrigation_plan',JSON.stringify({field_id:1,moisture:14,texture:'loam',phase:0.4,tavg:26,rain:Array(14).fill(0)}));
+    if(!ip.ok) throw new Error('irrigation_plan: '+(ip.error||JSON.stringify(ip)));
+    log('irrigation events', ip.events.length, 'depl', ip.depletion_pct);
+    const ra=await call('rotation_advice',1);
+    if(!ra.ok) throw new Error('rotation_advice: '+(ra.error||''));
+    log('rotation rows', ra.rows.length, 'top', ra.rows[0].name, ra.rows[0].score, 'prev', ra.prev&&ra.prev.name);
+    const mc=await call('run_monte_carlo',JSON.stringify({yield:26,price:52000,cost:41000,area:120,y_cv:15,p_cv:12,rho:-30,iterations:5000}));
+    if(!mc.ok) throw new Error('monte');
+    log('monte p5/p95', mc.p5, mc.p95, 'rho', mc.rho);
+    log('DONE');
+    document.title='SELFTEST OK';
+  }catch(e){ console.error('[SELFTEST] FAIL', e); document.title='SELFTEST FAIL'; }
+})();}
+
+</script>
+</body>
+</html>

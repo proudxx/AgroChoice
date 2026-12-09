@@ -1,0 +1,114 @@
+[
+ {
+  "case": "GET деректерді алу",
+  "method": "GET",
+  "path": "api/fields",
+  "expected": 200,
+  "status": 200,
+  "body": "[{\"owner_id\":1,\"name\":\"Солтүстік алқап\",\"soil_type\":\"Қара топырақ\",\"fertility\":\"жоғары\",\"crop_id\":1,\"current_moisture\":45.0,\"id\":1,\"area\":1200.0,\"ph_level\":6.5,"
+ },
+ {
+  "case": "POST жаңа дерек",
+  "method": "POST",
+  "path": "api/fields",
+  "expected": 201,
+  "status": 201,
+  "body": "{\"ok\":true,\"id\":5}"
+ },
+ {
+  "case": "PUT өзгерту",
+  "method": "PUT",
+  "path": "api/fields/5",
+  "expected": 200,
+  "status": 200,
+  "body": "{\"ok\":true,\"id\":5}"
+ },
+ {
+  "case": "GET өзгерісті тексеру",
+  "method": "GET",
+  "path": "api/fields/5",
+  "expected": 200,
+  "status": 200,
+  "body": "{\"owner_id\":1,\"name\":\"HTTP алқабы\",\"soil_type\":\"Қара қоңыр\",\"fertility\":\"орташа\",\"crop_id\":3,\"current_moisture\":30.0,\"id\":5,\"area\":75.0,\"ph_level\":7.0,\"water_av"
+ },
+ {
+  "case": "DELETE жою",
+  "method": "DELETE",
+  "path": "api/fields/5",
+  "expected": 204,
+  "status": 204,
+  "body": ""
+ },
+ {
+  "case": "Жойылған ресурс",
+  "method": "GET",
+  "path": "api/fields/5",
+  "expected": 404,
+  "status": 404,
+  "body": "{\"detail\":\"Алқап табылмады\"}"
+ },
+ {
+  "case": "Бос дерек",
+  "method": "POST",
+  "path": "api/fields",
+  "expected": 400,
+  "status": 400,
+  "body": "{\"detail\":\"Енгізілген деректерді тексеріңіз — name: Field required; area: Field required; crop_id: Field required\"}"
+ },
+ {
+  "case": "Қате JSON",
+  "method": "POST",
+  "path": "api/fields",
+  "expected": 400,
+  "status": 400,
+  "body": "{\"detail\":\"JSON форматы қате\"}"
+ },
+ {
+  "case": "Жоқ идентификатор",
+  "method": "PUT",
+  "path": "api/fields/999999",
+  "expected": 404,
+  "status": 404,
+  "body": "{\"detail\":\"Алқап табылмады\"}"
+ },
+ {
+  "case": "Тым үлкен идентификатор",
+  "method": "GET",
+  "path": "api/fields/999999999999999999999999999999",
+  "expected": 400,
+  "status": 400,
+  "body": "{\"detail\":\"Сан тым үлкен\"}"
+ },
+ {
+  "case": "Авторизациясыз",
+  "method": "GET",
+  "path": "api/fields",
+  "expected": 401,
+  "status": 401,
+  "body": "{\"detail\":\"Жүйеге кіру қажет\"}"
+ },
+ {
+  "case": "Интерфейс",
+  "method": "GET",
+  "path": "",
+  "expected": 200,
+  "status": 200,
+  "body": "<!DOCTYPE html>\n<html lang=\"kk\" data-theme=\"light\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>"
+ },
+ {
+  "case": "Болжам",
+  "method": "POST",
+  "path": "api/forecast",
+  "expected": 200,
+  "status": 200,
+  "body": "{\"ok\":true,\"subscription\":{\"plan\":\"free\",\"plan_name\":\"Бастау\",\"billing\":\"month\",\"status\":\"active\",\"expires_at\":null,\"trial_used\":false,\"forecast_used\":1,\"foreca"
+ },
+ {
+  "case": "Болжам тарихта",
+  "method": "GET",
+  "path": "api/dashboard",
+  "expected": 200,
+  "status": 200,
+  "body": "{\"total_area\":3600.0,\"fields\":4,\"avg_moisture\":38.8,\"sensors\":8,\"harvest_t\":8984,\"profit\":633020000,\"crop_share\":[{\"name\":\"Жұмсақ бидай\",\"area\":1200.0},{\"name\":"
+ }
+]

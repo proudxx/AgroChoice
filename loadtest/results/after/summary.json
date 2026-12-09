@@ -1,0 +1,210 @@
+[
+ {
+  "users": 5,
+  "seconds": 60,
+  "requests": 165,
+  "failures": 0,
+  "error_pct": 0.0,
+  "rps": 2.8,
+  "avg_ms": 13,
+  "median_ms": 8,
+  "p95_ms": 19,
+  "max_ms": 268,
+  "cpu_avg": 3,
+  "cpu_max": 24,
+  "ram_max_mb": 216,
+  "endpoints": {
+   "/api/analyze": {
+    "n": 12,
+    "avg": 14,
+    "fail": 0
+   },
+   "/api/auth/login": {
+    "n": 5,
+    "avg": 94,
+    "fail": 0
+   },
+   "/api/crops": {
+    "n": 30,
+    "avg": 7,
+    "fail": 0
+   },
+   "/api/dashboard": {
+    "n": 26,
+    "avg": 9,
+    "fail": 0
+   },
+   "/api/fields": {
+    "n": 14,
+    "avg": 10,
+    "fail": 0
+   },
+   "/api/fields/{id}": {
+    "n": 14,
+    "avg": 6,
+    "fail": 0
+   },
+   "/api/forecast": {
+    "n": 28,
+    "avg": 13,
+    "fail": 0
+   }
+  }
+ },
+ {
+  "users": 20,
+  "seconds": 120,
+  "requests": 1271,
+  "failures": 0,
+  "error_pct": 0.0,
+  "rps": 10.6,
+  "avg_ms": 12,
+  "median_ms": 9,
+  "p95_ms": 19,
+  "max_ms": 390,
+  "cpu_avg": 9,
+  "cpu_max": 44,
+  "ram_max_mb": 218,
+  "endpoints": {
+   "/api/analyze": {
+    "n": 98,
+    "avg": 15,
+    "fail": 0
+   },
+   "/api/auth/login": {
+    "n": 20,
+    "avg": 106,
+    "fail": 0
+   },
+   "/api/crops": {
+    "n": 191,
+    "avg": 7,
+    "fail": 0
+   },
+   "/api/dashboard": {
+    "n": 316,
+    "avg": 10,
+    "fail": 0
+   },
+   "/api/fields": {
+    "n": 71,
+    "avg": 9,
+    "fail": 0
+   },
+   "/api/fields/{id}": {
+    "n": 71,
+    "avg": 6,
+    "fail": 0
+   },
+   "/api/forecast": {
+    "n": 214,
+    "avg": 13,
+    "fail": 0
+   }
+  }
+ },
+ {
+  "users": 50,
+  "seconds": 180,
+  "requests": 4864,
+  "failures": 0,
+  "error_pct": 0.0,
+  "rps": 27.0,
+  "avg_ms": 14,
+  "median_ms": 9,
+  "p95_ms": 22,
+  "max_ms": 451,
+  "cpu_avg": 21,
+  "cpu_max": 74,
+  "ram_max_mb": 222,
+  "endpoints": {
+   "/api/analyze": {
+    "n": 347,
+    "avg": 17,
+    "fail": 0
+   },
+   "/api/auth/login": {
+    "n": 50,
+    "avg": 248,
+    "fail": 0
+   },
+   "/api/crops": {
+    "n": 716,
+    "avg": 8,
+    "fail": 0
+   },
+   "/api/dashboard": {
+    "n": 1120,
+    "avg": 12,
+    "fail": 0
+   },
+   "/api/fields": {
+    "n": 385,
+    "avg": 10,
+    "fail": 0
+   },
+   "/api/fields/{id}": {
+    "n": 385,
+    "avg": 7,
+    "fail": 0
+   },
+   "/api/forecast": {
+    "n": 732,
+    "avg": 13,
+    "fail": 0
+   }
+  }
+ },
+ {
+  "users": 100,
+  "seconds": 180,
+  "requests": 9620,
+  "failures": 0,
+  "error_pct": 0.0,
+  "rps": 53.4,
+  "avg_ms": 21,
+  "median_ms": 11,
+  "p95_ms": 40,
+  "max_ms": 720,
+  "cpu_avg": 41,
+  "cpu_max": 134,
+  "ram_max_mb": 229,
+  "endpoints": {
+   "/api/analyze": {
+    "n": 786,
+    "avg": 22,
+    "fail": 0
+   },
+   "/api/auth/login": {
+    "n": 100,
+    "avg": 576,
+    "fail": 0
+   },
+   "/api/crops": {
+    "n": 1458,
+    "avg": 11,
+    "fail": 0
+   },
+   "/api/dashboard": {
+    "n": 2175,
+    "avg": 16,
+    "fail": 0
+   },
+   "/api/fields": {
+    "n": 685,
+    "avg": 12,
+    "fail": 0
+   },
+   "/api/fields/{id}": {
+    "n": 685,
+    "avg": 10,
+    "fail": 0
+   },
+   "/api/forecast": {
+    "n": 1430,
+    "avg": 17,
+    "fail": 0
+   }
+  }
+ }
+]

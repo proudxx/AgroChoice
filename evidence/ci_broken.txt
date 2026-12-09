@@ -1,0 +1,29 @@
+FF..............................F.......                                 [100%]
+=================================== FAILURES ===================================
+_____________________ test_best_alternative_is_first[wsm] ______________________
+tests/test_unit.py:15: in test_best_alternative_is_first
+    assert [r["name"] for r in out] == ["A", "B"]
+E   AssertionError: assert ['B', 'A'] == ['A', 'B']
+E     
+E     At index 0 diff: 'B' != 'A'
+E     Use -v to get more diff
+____________________ test_best_alternative_is_first[topsis] ____________________
+tests/test_unit.py:15: in test_best_alternative_is_first
+    assert [r["name"] for r in out] == ["A", "B"]
+E   AssertionError: assert ['B', 'A'] == ['A', 'B']
+E     
+E     At index 0 diff: 'B' != 'A'
+E     Use -v to get more diff
+_______________________________ test_wsm_sorted ________________________________
+tests/test_api.py:117: in test_wsm_sorted
+    assert len(scores) == 10 and scores == sorted(scores, reverse=True)
+E   assert (10 == 10 and [29.88, 42.21...4, 67.42, ...] == [74.03, 72.51...2, 64.04, ...]
+E    +  where 10 = len([29.88, 42.21, 55.19, 60.24, 64.04, 67.42, ...])
+E     
+E     At index 0 diff: 29.88 != 74.03
+E     Use -v to get more diff)
+=========================== short test summary info ============================
+FAILED tests/test_unit.py::test_best_alternative_is_first[wsm] - AssertionErr...
+FAILED tests/test_unit.py::test_best_alternative_is_first[topsis] - Assertion...
+FAILED tests/test_api.py::test_wsm_sorted - assert (10 == 10 and [29.88, 42.2...
+3 failed, 37 passed in 5.86s

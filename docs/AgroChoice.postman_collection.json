@@ -1,0 +1,190 @@
+{
+ "info": {
+  "name": "AgroChoice API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://127.0.0.1:8000"
+  },
+  {
+   "key": "token",
+   "value": ""
+  },
+  {
+   "key": "field",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "0 Кіру",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/api/auth/login",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"email\": \"admin@agro.kz\", \"password\": \"admin123\"}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.collectionVariables.set('token', pm.response.json().token);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "1 GET",
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/api/fields",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2 POST",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/api/fields",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"name\": \"Postman алқабы\", \"area\": 50, \"soil_type\": \"Қара қоңыр\", \"ph_level\": 7, \"fertility\": \"орташа\", \"water_avail\": \"төмен\", \"crop_id\": 3, \"current_moisture\": 30, \"current_temp\": 24}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.collectionVariables.set('field', pm.response.json().id);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "3 PUT",
+   "request": {
+    "method": "PUT",
+    "url": "{{base}}/api/fields/{{field}}",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"name\": \"Postman алқабы\", \"area\": 75, \"soil_type\": \"Қара қоңыр\", \"ph_level\": 7, \"fertility\": \"орташа\", \"water_avail\": \"төмен\", \"crop_id\": 3, \"current_moisture\": 30, \"current_temp\": 24}"
+    }
+   }
+  },
+  {
+   "name": "4 DELETE",
+   "request": {
+    "method": "DELETE",
+    "url": "{{base}}/api/fields/{{field}}",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "5 404",
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/api/fields/999999",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Бос дерек",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/api/fields",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{}"
+    }
+   }
+  },
+  {
+   "name": "Қате JSON",
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/api/fields",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{name:"
+    }
+   }
+  },
+  {
+   "name": "Авторизациясыз",
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/api/fields",
+    "header": []
+   }
+  }
+ ]
+}
